@@ -1,4 +1,4 @@
-name: Deploy ke cPanel
+name: Build ke branch deploy
 
 on:
   push:
@@ -6,35 +6,39 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
-# Jangan sampai dua deploy menulis ke server bersamaan.
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: build-deploy-branch
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Ambil kode
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
-      - run: npm ci
+      - name: Install dependency
+        run: npm ci
 
-      - run: npm run build
+      - name: Build (static export ke folder out/)
+        run: npm run build
 
-      - name: Upload out/ lewat FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Pastikan .cpanel.yml ikut di hasil build
+        run: test -f out/.cpanel.yml || cp .cpanel.yml out/.cpanel.yml
+
+      - name: Simpan isi out/ ke branch deploy
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./out/
-          server-dir: ./
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: deploy
+          force_orphan: true
+          commit_message: "build: ${{ github.sha }}"
