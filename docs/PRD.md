@@ -74,7 +74,9 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
 
 ### 4.2c Model `/model`
 - Kartu semua model dari data live: nama, ID + tombol salin, harga input/output, kemampuan, context.
-- Filter: Semua, Vision, Reasoning, Embedding. Pencarian nama, ID, dan provider.
+- Di atas: "Lagi diskon" (hanya kalau ada) dan "Populer" (`popular: true`, pilihan kami, bukan statistik).
+- Label diskon asli dari router, diambil saat build (`lib/discounts.ts`). Ganti diskon di router = build ulang website.
+- Filter: Semua, Diskon (kalau ada), Vision, Reasoning, Embedding. Pencarian nama, ID, dan provider.
 - Kemampuan hanya dari data API. Tidak memakai logo pemilik model.
 
 ### 4.3 Docs `/docs`

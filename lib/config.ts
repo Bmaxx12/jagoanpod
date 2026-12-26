@@ -12,5 +12,6 @@ export const SUPPORT_WHATSAPP = ""; // TODO: isi nomor WA format 628xxxxxxxxxx (
 export const MIN_TOPUP_IDR = 10000;
 export const MAX_TOPUP_IDR = 10000000;
 export const MODELS_URL = `${API_BASE_URL}/models`; // daftar model & harga live (publik, tanpa API key)
+export const ROUTER_MODELS_URL = `${ROUTER_URL}/api/models`; // label diskon, hanya bisa diambil saat build
 export const IDR_PER_USD = 18200; // harus sama dengan kurs di pengaturan router; harga live dikirim dalam USD
 export const PRICES_UPDATED_AT = "27 Desember 2026"; // tanggal snapshot di data/models.ts
