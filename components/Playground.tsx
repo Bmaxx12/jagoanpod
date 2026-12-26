@@ -90,6 +90,11 @@ export default function Playground() {
           <p className="font-mono text-xs leading-relaxed text-muted-foreground">
             Input <b className="text-foreground">{formatRupiah(model.inputIdrPer1M)}</b> · Output <b className="text-foreground">{formatRupiah(outputPrice)}</b> / 1 jt token
           </p>
+          {model.long && (
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              Prompt di atas {model.long.aboveK} ribu token: input {formatRupiah(model.long.inputIdrPer1M)}, output {formatRupiah(model.long.outputIdrPer1M ?? 0)}
+            </p>
+          )}
           <p className="mt-1.5 text-sm">
             Contoh: {sample.input.toLocaleString("id-ID")} token input + {sample.output} output = <b>{formatRupiah(cost)}</b>
           </p>

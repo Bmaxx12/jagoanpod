@@ -5,13 +5,15 @@ import { models as snapshot, type Model } from "@/data/models";
 import { IDR_PER_USD, MODELS_URL } from "@/lib/config";
 
 type State = { models: Model[]; checkedAt: Date | null }; // checkedAt null = masih pakai snapshot
+type ApiPrice = { prompt: string; completion?: string | null }; // USD per token
 type ApiModel = {
   id: string;
   name?: string;
   owned_by: string;
   mode: string;
   context_length: number;
-  pricing: { prompt: string; completion?: string | null }; // USD per token
+  pricing: ApiPrice;
+  pricing_long_context?: (ApiPrice & { threshold_tokens: number }) | null;
 };
 
 const providerNames: Record<string, string> = { anthropic: "Anthropic", openai: "OpenAI", gemini: "Google", google: "Google", deepseek: "DeepSeek" };
@@ -25,14 +27,19 @@ const listeners = new Set<() => void>();
 const toIdrPer1M = (usdPerToken: string) => Math.round(Number(usdPerToken) * 1e6 * IDR_PER_USD * 100) / 100;
 
 function toModel(m: ApiModel): Model {
+  const price = (p: ApiPrice) => ({
+    inputIdrPer1M: toIdrPer1M(p.prompt),
+    outputIdrPer1M: m.mode === "embedding" || p.completion == null ? null : toIdrPer1M(p.completion),
+  });
+  const long = m.pricing_long_context;
   const known = snapshot.find((s) => s.id === m.id);
   return {
     id: m.id,
     name: known?.name ?? (m.name || m.id),
     provider: providerNames[m.owned_by] ?? m.owned_by,
     contextK: Math.floor(m.context_length / 1000),
-    inputIdrPer1M: toIdrPer1M(m.pricing.prompt),
-    outputIdrPer1M: m.mode === "embedding" || m.pricing.completion == null ? null : toIdrPer1M(m.pricing.completion),
+    ...price(m.pricing),
+    long: long ? { aboveK: long.threshold_tokens / 1000, ...price(long) } : undefined,
     type: m.mode === "embedding" ? "embedding" : "chat",
     popular: known?.popular,
   };
@@ -46,7 +53,7 @@ async function refresh() {
     if (!res.ok) return;
     const live = ((await res.json()).data as ApiModel[]).map(toModel);
     // Data aneh lebih baik diabaikan daripada menampilkan harga salah.
-    const valid = live.length > 0 && live.every((m) => m.id && m.provider && [m.contextK, m.inputIdrPer1M, m.outputIdrPer1M ?? 0].every(Number.isFinite));
+    const valid = live.length > 0 && live.every((m) => m.id && m.provider && [m.contextK, m.inputIdrPer1M, m.outputIdrPer1M ?? 0, m.long?.aboveK ?? 0, m.long?.inputIdrPer1M ?? 0, m.long?.outputIdrPer1M ?? 0].every(Number.isFinite));
     if (!valid) return;
     // Urutan mengikuti snapshot, model baru di belakang.
     const order = (m: Model) => { const i = snapshot.findIndex((s) => s.id === m.id); return i < 0 ? snapshot.length : i; };

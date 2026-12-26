@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import PriceCells from "@/components/PriceCells";
 import { Input } from "@/components/ui/input";
 import { useModels } from "@/hooks/useModels";
-import { formatRupiah, modelAnchor } from "@/lib/format";
+import { modelAnchor } from "@/lib/format";
 
 const providerAnchor = (p: string) => p.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const formatK = (k: number) => `${k.toLocaleString("id-ID")}K`;
@@ -78,8 +79,7 @@ export default function PriceCatalog() {
                       </th>
                       <td className={`${cell} ${wide}`}>{m.provider}</td>
                       <td className={`${num} ${wide}`}>{formatK(m.contextK)}</td>
-                      <td className={num}>{formatRupiah(m.inputIdrPer1M)}</td>
-                      <td className={num}>{m.outputIdrPer1M === null ? "–" : formatRupiah(m.outputIdrPer1M)}</td>
+                      <PriceCells model={m} className={num} />
                     </tr>
                   ))}
                 </tbody>

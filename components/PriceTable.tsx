@@ -1,7 +1,7 @@
 "use client";
 
+import PriceCells from "@/components/PriceCells";
 import { useModels } from "@/hooks/useModels";
-import { formatRupiah } from "@/lib/format";
 
 /** Harga ringkas: hanya model dengan `popular: true` di data/models.ts. */
 export default function PriceTable() {
@@ -23,10 +23,7 @@ export default function PriceTable() {
                 {m.name}
                 <span className="block font-mono text-xs font-normal text-muted-foreground">{m.id}</span>
               </th>
-              <td className="px-3 py-4 text-right font-mono whitespace-nowrap sm:px-5">{formatRupiah(m.inputIdrPer1M)}</td>
-              <td className="px-3 py-4 text-right font-mono whitespace-nowrap sm:px-5">
-                {m.outputIdrPer1M === null ? "–" : formatRupiah(m.outputIdrPer1M)}
-              </td>
+              <PriceCells model={m} className="px-3 py-4 text-right font-mono whitespace-nowrap sm:px-5" />
             </tr>
           ))}
         </tbody>

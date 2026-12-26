@@ -9,15 +9,16 @@ export type Model = {
   outputIdrPer1M: number | null; // null untuk embedding
   type: "chat" | "embedding";
   popular?: boolean;
+  long?: { aboveK: number; inputIdrPer1M: number; outputIdrPer1M: number | null }; // tarif kalau prompt lebih dari aboveK ribu token
 };
 
 export const models: Model[] = [
   { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", provider: "Anthropic", contextK: 1000, inputIdrPer1M: 43680, outputIdrPer1M: 218400, type: "chat", popular: true },
-  { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", provider: "Anthropic", contextK: 1000, inputIdrPer1M: 2184, outputIdrPer1M: 10920, type: "chat", popular: true },
-  { id: "gpt-5.6-sol", name: "GPT-5.6 Sol", provider: "OpenAI", contextK: 922, inputIdrPer1M: 109200, outputIdrPer1M: 655200, type: "chat" },
-  { id: "gpt-5.6-terra", name: "GPT-5.6 Terra", provider: "OpenAI", contextK: 922, inputIdrPer1M: 43680, outputIdrPer1M: 262080, type: "chat", popular: true },
-  { id: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", contextK: 1050, inputIdrPer1M: 2184, outputIdrPer1M: 10920, type: "chat", popular: true },
-  { id: "gemini/gemini-3.1-pro-preview", name: "Gemini 3.1 Pro (preview)", provider: "Google", contextK: 1048, inputIdrPer1M: 43680, outputIdrPer1M: 262080, type: "chat" },
+  { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", provider: "Anthropic", contextK: 1000, inputIdrPer1M: 2184, outputIdrPer1M: 10920, type: "chat", long: { aboveK: 100, inputIdrPer1M: 10920, outputIdrPer1M: 54600 }, popular: true },
+  { id: "gpt-5.6-sol", name: "GPT-5.6 Sol", provider: "OpenAI", contextK: 922, inputIdrPer1M: 109200, outputIdrPer1M: 655200, type: "chat", long: { aboveK: 272, inputIdrPer1M: 174720, outputIdrPer1M: 655200 } },
+  { id: "gpt-5.6-terra", name: "GPT-5.6 Terra", provider: "OpenAI", contextK: 922, inputIdrPer1M: 43680, outputIdrPer1M: 262080, type: "chat", long: { aboveK: 272, inputIdrPer1M: 87360, outputIdrPer1M: 393120 }, popular: true },
+  { id: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", contextK: 1050, inputIdrPer1M: 2184, outputIdrPer1M: 10920, type: "chat", long: { aboveK: 272, inputIdrPer1M: 4368, outputIdrPer1M: 16380 }, popular: true },
+  { id: "gemini/gemini-3.1-pro-preview", name: "Gemini 3.1 Pro (preview)", provider: "Google", contextK: 1048, inputIdrPer1M: 43680, outputIdrPer1M: 262080, type: "chat", long: { aboveK: 200, inputIdrPer1M: 87360, outputIdrPer1M: 393120 } },
   { id: "gemini/gemini-3.8-flash", name: "Gemini 3.8 Flash", provider: "Google", contextK: 1048, inputIdrPer1M: 16380, outputIdrPer1M: 81900, type: "chat", popular: true },
   { id: "gemini/gemini-3.5-flash-lite", name: "Gemini 3.5 Flash Lite", provider: "Google", contextK: 1048, inputIdrPer1M: 6552, outputIdrPer1M: 54600, type: "chat" },
   { id: "deepseek-v4-flash", name: "DeepSeek V4 Flash", provider: "DeepSeek", contextK: 1000, inputIdrPer1M: 3276, outputIdrPer1M: 13104, type: "chat", popular: true },

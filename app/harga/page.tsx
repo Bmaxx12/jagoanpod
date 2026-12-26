@@ -25,7 +25,7 @@ export default function HargaPage() {
       <section aria-labelledby="semua-model" className="mt-10">
         <h2 id="semua-model" className="mb-4 text-2xl">Semua model</h2>
         <PriceCatalog />
-        <p className="mt-3 text-sm text-muted-foreground">Harga per <PriceDate />. Harga terbaru selalu ada di dashboard.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Harga per <PriceDate />. Harga terbaru selalu ada di dashboard. Tanda &gt;100K berarti tarif untuk prompt di atas 100 ribu token.</p>
       </section>
 
       <section aria-labelledby="cara-bayar" className="mt-14">

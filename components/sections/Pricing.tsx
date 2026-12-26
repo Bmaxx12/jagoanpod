@@ -9,7 +9,7 @@ export default function Pricing() {
       <p className="mt-2 text-muted-foreground">Bayar per token yang kamu pakai. Ini beberapa model pilihan.</p>
       <div className="mt-8"><PriceTable /></div>
       <p className="mt-3 text-sm text-muted-foreground">
-        Harga dalam Rupiah per 1 juta token, per <PriceDate />. Harga bisa berubah.
+        Harga dalam Rupiah per 1 juta token, per <PriceDate />. Harga bisa berubah. Tanda &gt;100K berarti tarif untuk prompt di atas 100 ribu token.
       </p>
       <Link href="/harga/" className="mt-6 inline-block font-bold text-primary hover:underline">Lihat semua harga →</Link>
     </section>
