@@ -77,7 +77,7 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
 - Di atas: "Lagi diskon" (hanya kalau ada) dan "Populer" (`popular: true`, pilihan kami, bukan statistik).
 - Label diskon asli dari router, diambil saat build (`lib/discounts.ts`). Ganti diskon di router = build ulang website.
 - Filter: Semua, Diskon (kalau ada), Vision, Reasoning, Embedding. Pencarian nama, ID, dan provider.
-- Kemampuan hanya dari data API. Tidak memakai logo pemilik model.
+- Kemampuan hanya dari data API. Logo asli model dipakai sebagai penanda, dengan keterangan bukan partner resmi.
 
 ### 4.3 Docs `/docs`
 Satu halaman dengan daftar isi bernomor: mulai cepat, autentikasi, endpoint, chat completions, kirim gambar, Responses API, Anthropic Messages, streaming, coding agents (Claude Code, Cursor, Cline, Continue), error. Semua URL dari `lib/config.ts`. Base URL untuk Claude Code dan Anthropic SDK TANPA `/v1`. Link `/panduan/*` lama dialihkan lewat `public/.htaccess`.

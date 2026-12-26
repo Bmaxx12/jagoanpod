@@ -20,6 +20,7 @@ export default async function ModelPage() {
         Harga per <PriceDate />. Tanda &gt;100K berarti tarif untuk prompt di atas 100 ribu token.{" "}
         <Link href="/harga/" className="font-bold text-primary hover:underline">Lihat dalam bentuk tabel →</Link>
       </p>
+      <p className="mt-3 text-xs text-muted-foreground">Nama dan logo model adalah milik pemiliknya masing-masing. Jagoanpod bukan partner resminya.</p>
     </div>
   );
 }

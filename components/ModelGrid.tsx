@@ -4,6 +4,7 @@ import { useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import { Check, Copy, Search } from "lucide-react";
+import ModelLogo from "@/components/ModelLogo";
 import { Price } from "@/components/PriceCells";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,11 +23,6 @@ function Tag({ children, strong }: { children: React.ReactNode; strong?: boolean
   return <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${strong ? "border-primary bg-primary text-primary-foreground" : "border-primary/40 text-primary"}`}>{children}</span>;
 }
 
-// Inisial, bukan logo: kita bukan partner resmi pemilik model.
-function Initial({ provider }: { provider: string }) {
-  return <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-xl border bg-muted text-lg font-extrabold text-primary">{provider[0]?.toUpperCase()}</span>;
-}
-
 function CopyId({ id }: { id: string }) {
   const { status, copy } = useCopy();
   return (
@@ -41,7 +37,7 @@ function Card({ model, discount }: { model: Model; discount?: string }) {
   return (
     <li id={modelAnchor(model.id)} className="flex scroll-mt-24 flex-col rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
       <div className="flex items-center gap-4">
-        <Initial provider={model.provider} />
+        <ModelLogo model={model} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h3 className="text-lg leading-snug">{model.name}</h3>
@@ -91,7 +87,7 @@ function Highlights({ title, note, models, discounts, onPick }: { title: string;
         {models.map((m) => (
           <li key={m.id}>
             <a href={`#${modelAnchor(m.id)}`} onClick={onPick} className="flex h-full items-center gap-4 rounded-2xl border bg-card p-4 hover:border-brand">
-              <Initial provider={m.provider} />
+              <ModelLogo model={m} />
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
                   {m.name}

@@ -108,7 +108,7 @@ app-icons/    # favicon.ico, icon.png, apple-icon.png → salin ke app/ saat set
   - Jawaban FAQ bertanda DRAF di PRD tetap diberi komentar `{/* TODO: konfirmasi */}`.
 - Jangan menyebut nama SumoRouter atau Sumopod di halaman publik.
 - Jangan membuat klaim yang tidak bisa dibuktikan ("termurah se-Indonesia", "100% uptime").
-- Nama model/alat pihak ketiga (Claude, GPT, Cursor, dll.) hanya disebut sebagai yang kompatibel; jangan pakai logo mereka seolah-olah partner. Logo alat boleh di bagian "Bisa dipakai di" (`components/ToolIcon.tsx`), satu warna, dengan keterangan bukan partner resmi.
+- Nama model/alat pihak ketiga (Claude, GPT, Cursor, dll.) hanya disebut sebagai yang kompatibel; jangan pakai logo mereka seolah-olah partner. Logo alat boleh di bagian "Bisa dipakai di" (`components/ToolIcon.tsx`), satu warna, dengan keterangan bukan partner resmi. Logo model asli boleh di halaman Model (`components/ModelLogo.tsx`), dengan keterangan yang sama.
 
 ## Kualitas
 - Mobile-first, rapi dari 360px sampai desktop lebar.
