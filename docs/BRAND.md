@@ -72,7 +72,7 @@ Default tema **light** (putih), tidak ikut sistem. Petakan token ke tema Tailwin
 - Kode & angka harga: **JetBrains Mono**.
 
 ## Gaya visual
-- Latar putih bersih, bukan kebiruan. Biru hanya untuk aksen (tombol, link, ikon). Kartu putih dengan border abu tipis.
+- Latar putih dengan tekstur titik abu tipis (`--dot` di `app/globals.css`), bukan kebiruan. Biru hanya untuk aksen (tombol, link, ikon). Kartu putih dengan border abu tipis.
 - Sudut membulat (radius 12–16px, ikon aplikasi ~24%), border tipis `--line`, bayangan halus netral.
 - Blok kode bergaya terminal gelap (`#18181B`) dengan tombol copy.
 - Ikon: lucide-react, stroke tipis, warna `--ink` atau `--primary`.

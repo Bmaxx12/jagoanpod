@@ -29,10 +29,12 @@
   --input: #e4e4e7;
   --ring: #3b82f6;
   --radius: 0.75rem;
+  --dot: #d4d4d8;
 }
 
 .dark {
   color-scheme: dark;
+  --dot: #323238;
   --primary: #60a5fa;
   --primary-foreground: #0b1b3f;
   --background: #121214;
@@ -94,6 +96,16 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Tekstur titik di latar: abu netral, paling jelas di pinggir supaya teks di tengah tetap nyaman dibaca. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    mask-image: radial-gradient(ellipse 75% 75% at center, rgb(0 0 0 / 0.35), #000);
   }
   h1,
   h2,
