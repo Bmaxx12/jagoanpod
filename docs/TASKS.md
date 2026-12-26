@@ -12,10 +12,10 @@ Kerjakan berurutan. Setelah tiap fase: `npm run build` + `npm run lint` harus lo
 - [x] 7. Salin isi `app-icons/` ke `app/`
 
 ## Fase 2 — Layout
-- [ ] 8. `Logo.tsx` (versi light/dark otomatis)
-- [ ] 9. `Navbar`: logo, link (Harga, Panduan), tombol Masuk (`LOGIN_URL`), tombol Daftar (`REGISTER_URL`), toggle tema, menu mobile
-- [ ] 10. `Footer` sesuai PRD 4.1 poin 8
-- [ ] 11. `layout.tsx`: metadata default, skip link, Navbar, Footer, slot analytics (komentar)
+- [x] 8. `Logo.tsx` (versi light/dark otomatis)
+- [x] 9. `Navbar`: logo, link (Harga, Panduan), tombol Masuk (`LOGIN_URL`), tombol Daftar (`REGISTER_URL`), toggle tema, menu mobile
+- [x] 10. `Footer` sesuai PRD 4.1 poin 8
+- [x] 11. `layout.tsx`: metadata default, skip link, Navbar, Footer, slot analytics (komentar)
 
 ## Fase 3 — Landing
 - [ ] 12. `data/models.ts` (persis dari PRD bagian 5) dan `data/faq.ts`

@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
 import { SITE_URL } from "@/lib/config";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
+const title = "Jagoanpod — API AI Bayar QRIS Rupiah";
+const description =
+  "Satu API key untuk Claude, GPT, Gemini, dan DeepSeek. Top-up QRIS mulai Rp10.000, langsung pakai di Cursor dan Claude Code.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Jagoanpod — API AI Bayar QRIS Rupiah", template: "%s — Jagoanpod" },
-  description:
-    "Satu API key untuk Claude, GPT, Gemini, dan DeepSeek. Top-up QRIS mulai Rp10.000, langsung pakai di Cursor dan Claude Code.",
+  title: { default: title, template: "%s — Jagoanpod" },
+  description,
+  openGraph: { title, description, siteName: "Jagoanpod", locale: "id_ID", type: "website" },
 };
 
 // Pasang class `dark` sebelum paint: pilihan user di localStorage, kalau belum ada ikut sistem.
@@ -21,8 +27,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="id" suppressHydrationWarning className={`${jakarta.variable} ${jetbrains.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Slot analytics: taruh script analytics di sini nanti. */}
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#konten"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-foreground"
+        >
+          Lewati ke konten
+        </a>
+        <Navbar />
+        <main id="konten" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }
