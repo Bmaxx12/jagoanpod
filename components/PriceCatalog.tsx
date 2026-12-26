@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { Input } from "@/components/ui/input";
-import { models } from "@/data/models";
+import { useModels } from "@/hooks/useModels";
 import { formatRupiah, modelAnchor } from "@/lib/format";
 
-const providers = [...new Set(models.map((m) => m.provider))];
+const providerAnchor = (p: string) => p.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const formatK = (k: number) => `${k.toLocaleString("id-ID")}K`;
 const cell = "px-2 py-4 first:pl-3 last:pr-3 sm:px-5 sm:first:pl-5 sm:last:pr-5";
 const num = `${cell} text-right font-mono text-[13px] whitespace-nowrap sm:text-sm`;
@@ -15,6 +15,7 @@ const wide = "hidden sm:table-cell";
 
 /** Tabel semua model, dikelompokkan per provider, dengan filter nama. */
 export default function PriceCatalog() {
+  const { models, checkedAt } = useModels();
   const [query, setQuery] = useState("");
 
   // Link ke baris tertentu harus tetap ketemu walau tabel sedang difilter.
@@ -27,6 +28,12 @@ export default function PriceCatalog() {
     return () => window.removeEventListener("hashchange", showTarget);
   }, []);
 
+  // Link ke model yang belum ada di snapshot: barisnya baru muncul setelah data live masuk.
+  useEffect(() => {
+    if (checkedAt && !document.querySelector(":target") && document.getElementById(location.hash.slice(1))) location.replace(location.hash);
+  }, [checkedAt]);
+
+  const providers = [...new Set(models.map((m) => m.provider))];
   const q = query.trim().toLowerCase();
   const found = models.filter((m) => m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
 
@@ -59,7 +66,7 @@ export default function PriceCatalog() {
             {providers.map((provider) => {
               const rows = found.filter((m) => m.provider === provider);
               return rows.length > 0 && (
-                <tbody key={provider} id={provider.toLowerCase()} className="scroll-mt-20 divide-y border-t">
+                <tbody key={provider} id={providerAnchor(provider)} className="scroll-mt-20 divide-y border-t">
                   <tr className="bg-muted/50">
                     <th scope="rowgroup" colSpan={5} className="px-3 py-2 font-bold sm:px-5">{provider}</th>
                   </tr>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PriceCatalog from "@/components/PriceCatalog";
+import PriceDate from "@/components/PriceDate";
 import { Button } from "@/components/ui/button";
-import { MIN_TOPUP_IDR, PRICES_UPDATED_AT, REGISTER_URL } from "@/lib/config";
+import { MIN_TOPUP_IDR, REGISTER_URL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function HargaPage() {
       <section aria-labelledby="semua-model" className="mt-10">
         <h2 id="semua-model" className="mb-4 text-2xl">Semua model</h2>
         <PriceCatalog />
-        <p className="mt-3 text-sm text-muted-foreground">Harga per {PRICES_UPDATED_AT}. Harga terbaru selalu ada di dashboard.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Harga per <PriceDate />. Harga terbaru selalu ada di dashboard.</p>
       </section>
 
       <section aria-labelledby="cara-bayar" className="mt-14">

@@ -1,8 +1,9 @@
-// Snapshot harga dari docs/PRD.md bagian 5. Kalau diubah, perbarui juga PRICES_UPDATED_AT di lib/config.ts.
+// Snapshot harga dari docs/PRD.md bagian 5: tampil sebelum harga live (hooks/useModels.ts) masuk dan kalau API gagal.
+// Nama tampilan dan `popular` juga diambil dari sini. Kalau diubah, perbarui juga PRICES_UPDATED_AT di lib/config.ts.
 export type Model = {
   id: string;          // nama model di API
   name: string;        // nama tampilan
-  provider: "Anthropic" | "OpenAI" | "Google" | "DeepSeek";
+  provider: string;
   contextK: number;    // context window dalam ribu token
   inputIdrPer1M: number;
   outputIdrPer1M: number | null; // null untuk embedding

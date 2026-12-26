@@ -1,30 +1,28 @@
 import Link from "next/link";
 import { ChevronDown, Menu } from "lucide-react";
 import Logo from "@/components/Logo";
+import ModelCount from "@/components/ModelCount";
 import { Button } from "@/components/ui/button";
-import { models } from "@/data/models";
 import { visiblePromos } from "@/data/promos";
 import { DASHBOARD_URL, LOGIN_URL, REGISTER_URL } from "@/lib/config";
 import MenuDetails from "./MenuDetails";
 import ModelSearch from "./ModelSearch";
 import ThemeToggle from "./ThemeToggle";
 
-type Item = { href: string; title: string; body: string; tag?: string; strong?: boolean };
-
-const count = (provider: string) => `${models.filter((m) => m.provider === provider).length} model`;
+type Item = { href: string; title: string; body: string; tag?: React.ReactNode; strong?: boolean };
 
 // `more` tampil di bawah garis pemisah.
 const modelMenu: { items: Item[]; more: Item[] } = {
   items: [
-    { href: "/harga/", title: "Semua model", body: "Lihat semua model aktif, lengkap dengan context dan harganya.", tag: String(models.length) },
+    { href: "/harga/", title: "Semua model", body: "Lihat semua model aktif, lengkap dengan context dan harganya.", tag: <ModelCount /> },
     { href: "/#harga", title: "Model populer", body: "Model pilihan buat mulai ngoding dan bikin aplikasi.", tag: "Populer" },
     { href: "/promo/", title: "Promo", body: "Bonus saldo dan diskon model yang lagi aktif.", tag: visiblePromos.length ? `${visiblePromos.length} aktif` : undefined, strong: true },
   ],
   more: [
-    { href: "/harga/#anthropic", title: "Claude", body: "Model dari Anthropic.", tag: count("Anthropic") },
-    { href: "/harga/#openai", title: "GPT", body: "Model dari OpenAI, termasuk embedding.", tag: count("OpenAI") },
-    { href: "/harga/#google", title: "Gemini", body: "Model dari Google.", tag: count("Google") },
-    { href: "/harga/#deepseek", title: "DeepSeek", body: "Model dari DeepSeek.", tag: count("DeepSeek") },
+    { href: "/harga/#anthropic", title: "Claude", body: "Model dari Anthropic.", tag: <ModelCount provider="Anthropic" /> },
+    { href: "/harga/#openai", title: "GPT", body: "Model dari OpenAI, termasuk embedding.", tag: <ModelCount provider="OpenAI" /> },
+    { href: "/harga/#google", title: "Gemini", body: "Model dari Google.", tag: <ModelCount provider="Google" /> },
+    { href: "/harga/#deepseek", title: "DeepSeek", body: "Model dari DeepSeek.", tag: <ModelCount provider="DeepSeek" /> },
   ],
 };
 

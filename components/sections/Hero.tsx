@@ -1,14 +1,14 @@
 import AgentCopy from "@/components/AgentCopy";
+import ModelCount from "@/components/ModelCount";
 import Playground from "@/components/Playground";
 import { Button } from "@/components/ui/button";
-import { models } from "@/data/models";
 import { MIN_TOPUP_IDR, REGISTER_URL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
 
 // Hanya angka yang bisa dihitung dari data sendiri. Jangan tambah statistik pengguna/token.
 const stats = [
-  { value: models.length, label: "Model" },
-  { value: new Set(models.map((m) => m.provider)).size, label: "Pemilik model" },
+  { value: <ModelCount />, label: "Model" },
+  { value: <ModelCount of="provider" />, label: "Pemilik model" },
   { value: 1, label: "API key" },
   { value: formatRupiah(MIN_TOPUP_IDR), label: "Min. top-up" },
 ];

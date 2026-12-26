@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
-import { models } from "@/data/models";
+import { useModels } from "@/hooks/useModels";
 import { formatRupiah, modelAnchor } from "@/lib/format";
 
 /** Tombol + dialog pencarian model (Ctrl K / Cmd K). Hasilnya menuju baris model di /harga. */
@@ -10,6 +10,7 @@ export default function ModelSearch() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const { models } = useModels();
   const q = query.trim().toLowerCase();
   const found = models.filter((m) => `${m.name} ${m.id} ${m.provider}`.toLowerCase().includes(q));
 

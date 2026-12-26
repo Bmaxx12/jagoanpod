@@ -48,7 +48,9 @@ Kerjakan berurutan. Setelah tiap fase: `npm run build` + `npm run lint` harus lo
 
 ## Nanti (setelah domain & custom domain aktif)
 - [ ] Ganti `SITE_URL`, `ROUTER_URL`, dan `SUPPORT_EMAIL` di `lib/config.ts`, lalu build & upload ulang
-- [ ] Perbarui `data/models.ts` kalau harga atau model di dashboard berubah (ubah juga `PRICES_UPDATED_AT`)
+- [ ] Ubah `IDR_PER_USD` di `lib/config.ts` kalau kurs di router berubah (harga dan model lain sudah ikut otomatis)
+- [ ] Sesekali perbarui cadangan `data/models.ts` + `PRICES_UPDATED_AT`; model baru perlu entri di sini supaya punya nama rapi / tampil sebagai populer
+- [ ] Label diskon live: isi `CORS_ORIGIN` di router dengan domain landing page
 - [ ] Verifikasi langkah panduan Cursor & Claude Code
 - [ ] Konfirmasi jawaban FAQ bertanda DRAF
 - [ ] Halaman SEO kata kunci

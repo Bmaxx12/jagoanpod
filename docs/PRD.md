@@ -41,7 +41,7 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
    - Prabayar, bayar sesuai pemakaian, tanpa langganan
    - Panduan ramah pemula + support bahasa Indonesia
 
-4. **Harga ringkas** — 5–6 model dengan `popular: true` dari `data/models.ts`. Kolom: Model, Input / 1 jt token, Output / 1 jt token. Link "Lihat semua harga" → `/harga`. Catatan kecil: "Harga dalam Rupiah per 1 juta token, per {PRICES_UPDATED_AT}. Harga bisa berubah."
+4. **Harga ringkas** — 5–6 model dengan `popular: true` dari `data/models.ts`. Kolom: Model, Input / 1 jt token, Output / 1 jt token. Link "Lihat semua harga" → `/harga`. Catatan kecil: "Harga dalam Rupiah per 1 juta token, per {waktu pengecekan live, atau PRICES_UPDATED_AT}. Harga bisa berubah."
 
 5. **Integrasi** — grid nama alat yang kompatibel: Cursor, Claude Code, Cline, Continue, n8n, OpenAI SDK, Anthropic SDK. Item yang punya panduan diberi link.
 
@@ -60,11 +60,11 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
 8. **Footer** — logo, tagline, link: Harga, Panduan, Ketentuan, Privasi, email support (`SUPPORT_EMAIL`), sosmed `@jagoanpod` (placeholder), © {tahun} Jagoanpod.
 
 ### 4.2 Harga `/harga`
-- Tabel lengkap dari `data/models.ts`, dikelompokkan per provider.
+- Tabel lengkap dari data live (cadangan `data/models.ts`), dikelompokkan per provider.
 - Kolom: Model (nama API, font mono), Provider, Context, Input / 1 jt token, Output / 1 jt token.
 - Pencarian sederhana di sisi client (filter nama model).
 - Bagian "Cara bayar": QRIS, minimal Rp10.000, saldo dalam Rupiah, tanpa langganan.
-- Teks kecil: "Harga per {PRICES_UPDATED_AT}. Harga terbaru selalu ada di dashboard."
+- Teks kecil: "Harga per {waktu pengecekan live, atau PRICES_UPDATED_AT}. Harga terbaru selalu ada di dashboard."
 
 ### 4.2b Promo `/promo`
 - Kartu promo dari `data/promos.ts`: judul, ringkasan, syarat, tanggal berakhir, tombol.
@@ -104,7 +104,7 @@ Kerangka draf (judul bagian + poin singkat), banner "Draf — sedang ditinjau". 
 Ikon logo + teks "Halaman ini nggak ketemu" + tombol kembali ke beranda.
 
 ## 5. Data model & harga (snapshot nyata, 27 Desember 2026)
-Harga jual dalam Rupiah per 1 juta token. Simpan di `data/models.ts`:
+Harga dan model aktif diambil live di browser dari `MODELS_URL` (`hooks/useModels.ts`), dikonversi ke Rupiah dengan `IDR_PER_USD`. Data di bawah adalah cadangan: tampil sebelum data live masuk atau kalau API gagal. Harga jual dalam Rupiah per 1 juta token, simpan di `data/models.ts`:
 
 ```ts
 export type Model = {
@@ -131,7 +131,7 @@ export const models: Model[] = [
   { id: "text-embedding-3-small", name: "Text Embedding 3 Small", provider: "OpenAI", contextK: 8, inputIdrPer1M: 437, outputIdrPer1M: null, type: "embedding" },
 ];
 ```
-Format harga dengan `lib/format.ts` (mis. `Rp43.680`). Jangan menambah model yang tidak ada di daftar ini.
+Format harga dengan `lib/format.ts` (mis. `Rp43.680`). Jangan menambah model yang tidak ada di daftar ini atau di data live.
 
 ## 6. SEO
 - Title default: "Jagoanpod — API AI Bayar QRIS Rupiah"

@@ -55,7 +55,9 @@ export const DASHBOARD_URL = `${ROUTER_URL}/dashboard`;
 export const SUPPORT_EMAIL = "jagoanpod@gmail.com"; // TODO: ganti ke support@<domain-asli> kalau sudah ada
 export const MIN_TOPUP_IDR = 10000;
 export const MAX_TOPUP_IDR = 10000000;
-export const PRICES_UPDATED_AT = "27 Desember 2026";
+export const MODELS_URL = `${API_BASE_URL}/models`;  // harga live
+export const IDR_PER_USD = 18200;                   // samakan dengan kurs router
+export const PRICES_UPDATED_AT = "27 Desember 2026"; // tanggal snapshot
 ```
 
 Kalau ragu soal domain asli, TANYA dulu ke user, jangan menebak.
@@ -105,7 +107,7 @@ app-icons/    # favicon.ico, icon.png, apple-icon.png → salin ke app/ saat set
 - Bahasa utama: **Bahasa Indonesia** santai tapi jelas (lihat `docs/BRAND.md`). Istilah teknis (API key, base URL, token) tetap bahasa Inggris.
 - **Jangan mengarang data.** Jagoanpod produk baru, jadi:
   - TIDAK ADA testimoni/review palsu, jumlah pengguna palsu, statistik token palsu, atau logo "dipercaya oleh".
-  - Harga hanya dari `data/models.ts` (snapshot nyata), selalu tampilkan tanggal `PRICES_UPDATED_AT`.
+  - Harga hanya dari `useModels()` (live dari `MODELS_URL`, cadangan `data/models.ts`), selalu tampilkan tanggalnya lewat `PriceDate`. `IDR_PER_USD` harus sama dengan kurs di router.
   - Teks `ketentuan` dan `privasi` adalah draf, beri banner "Draf — sedang ditinjau".
   - Jawaban FAQ bertanda DRAF di PRD tetap diberi komentar `{/* TODO: konfirmasi */}`.
 - Jangan menyebut nama SumoRouter atau Sumopod di halaman publik.

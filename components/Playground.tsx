@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import CodeBlock from "./CodeBlock";
-import { models } from "@/data/models";
-import { ANTHROPIC_BASE_URL, API_BASE_URL, PRICES_UPDATED_AT } from "@/lib/config";
+import PriceDate from "./PriceDate";
+import { useModels } from "@/hooks/useModels";
+import { ANTHROPIC_BASE_URL, API_BASE_URL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
 
 const formats = {
@@ -27,14 +28,17 @@ const formats = {
 type Format = keyof typeof formats;
 
 const sample = { input: 1420, output: 186 }; // jumlah token contoh untuk hitungan biaya
-const picks = models.filter((m) => m.popular);
 const pill = "shrink-0 rounded-lg border px-2 py-1 sm:px-3";
 const line = <span className="h-px min-w-2 flex-1 border-t border-dashed border-muted-foreground" />;
 
 /** Hero: pilih format & model, contoh kode ikut berubah. Tidak mengirim request. */
 export default function Playground() {
   const [format, setFormat] = useState<Format>("OpenAI");
-  const [model, setModel] = useState(picks[0]);
+  const [modelId, setModelId] = useState("");
+  const { models } = useModels();
+  const popular = models.filter((m) => m.popular);
+  const picks = popular.length ? popular : models.slice(0, 6);
+  const model = picks.find((m) => m.id === modelId) ?? picks[0];
   const outputPrice = model.outputIdrPer1M ?? 0;
   const cost = (sample.input * model.inputIdrPer1M + sample.output * outputPrice) / 1_000_000;
 
@@ -72,7 +76,7 @@ export default function Playground() {
               key={m.id}
               type="button"
               aria-pressed={m.id === model.id}
-              onClick={() => setModel(m)}
+              onClick={() => setModelId(m.id)}
               className={`rounded-lg border px-3 py-2 font-mono text-xs ${m.id === model.id ? "border-primary bg-primary/10 font-bold text-primary" : "hover:border-brand"}`}
             >
               {m.id}
@@ -89,7 +93,7 @@ export default function Playground() {
           <p className="mt-1.5 text-sm">
             Contoh: {sample.input.toLocaleString("id-ID")} token input + {sample.output} output = <b>{formatRupiah(cost)}</b>
           </p>
-          <p className="mt-1.5 text-xs text-muted-foreground">Harga per {PRICES_UPDATED_AT}</p>
+          <p className="mt-1.5 text-xs text-muted-foreground">Harga per <PriceDate /></p>
         </div>
       </div>
     </div>

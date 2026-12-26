@@ -1,7 +1,11 @@
-import type { Model } from "@/data/models";
+"use client";
+
+import { useModels } from "@/hooks/useModels";
 import { formatRupiah } from "@/lib/format";
 
-export default function PriceTable({ models }: { models: Model[] }) {
+/** Harga ringkas: hanya model dengan `popular: true` di data/models.ts. */
+export default function PriceTable() {
+  const models = useModels().models.filter((m) => m.popular);
   return (
     <div className="overflow-x-auto rounded-2xl border bg-card shadow-sm">
       <table className="w-full text-left text-sm">
