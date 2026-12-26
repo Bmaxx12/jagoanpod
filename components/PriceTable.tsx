@@ -3,7 +3,7 @@ import { formatRupiah } from "@/lib/format";
 
 export default function PriceTable({ models }: { models: Model[] }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border bg-card">
+    <div className="overflow-x-auto rounded-2xl border bg-card shadow-sm">
       <table className="w-full text-left text-sm">
         <thead className="border-b text-xs text-muted-foreground">
           <tr>
@@ -17,7 +17,7 @@ export default function PriceTable({ models }: { models: Model[] }) {
             <tr key={m.id}>
               <th scope="row" className="px-3 py-4 font-semibold sm:px-5">
                 {m.name}
-                <span className="block text-xs font-normal text-muted-foreground">{m.provider}</span>
+                <span className="block font-mono text-xs font-normal text-muted-foreground">{m.id}</span>
               </th>
               <td className="px-3 py-4 text-right font-mono whitespace-nowrap sm:px-5">{formatRupiah(m.inputIdrPer1M)}</td>
               <td className="px-3 py-4 text-right font-mono whitespace-nowrap sm:px-5">

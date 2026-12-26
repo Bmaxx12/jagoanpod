@@ -7,6 +7,7 @@ import MenuDetails from "./MenuDetails";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
+  { href: "/#integrasi", label: "Integrasi" },
   { href: "/harga/", label: "Harga" },
   { href: "/panduan/", label: "Panduan" },
 ];

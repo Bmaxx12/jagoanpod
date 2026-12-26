@@ -131,7 +131,7 @@ Format harga dengan `lib/format.ts` (mis. `Rp43.680`). Jangan menambah model yan
 ## 6. SEO
 - Title default: "Jagoanpod — API AI Bayar QRIS Rupiah"
 - Description: "Satu API key untuk Claude, GPT, Gemini, dan DeepSeek. Top-up QRIS mulai Rp10.000, langsung pakai di Cursor dan Claude Code."
-- `og.png` 1200×630: logo + tagline di latar `#F1F5FF`.
+- `og.png` 1200×630: logo + tagline di latar putih.
 - Tahap berikutnya (bukan v1): halaman kata kunci seperti `/api-ai-murah`, `/api-claude-code-indonesia`.
 
 ## 7. Di luar cakupan v1

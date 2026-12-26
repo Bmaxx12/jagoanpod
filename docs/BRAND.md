@@ -50,21 +50,21 @@ Palet resmi dari brand board:
 | `--primary` | `#3B82F6` | `#3B82F6` | aksen, ikon, highlight, ✦, border aktif |
 | `--primary-strong` | `#2563EB` | `#60A5FA` | latar tombol utama (light), teks link |
 | `--primary-foreground` | `#FFFFFF` | `#0B1B3F` | teks di atas tombol |
-| `--ink` | `#0B1B3F` | `#F1F5FF` | teks utama |
-| `--bg` | `#F1F5FF` | `#0B1B3F` | latar halaman |
-| `--surface` | `#FFFFFF` | `#13264F` | kartu |
-| `--muted` | `#475569` | `#94A3B8` | teks sekunder |
-| `--line` | `#DCE4F5` | `#1F3463` | border |
+| `--ink` | `#0B1B3F` | `#F4F4F5` | teks utama |
+| `--bg` | `#FFFFFF` | `#121214` | latar halaman |
+| `--surface` | `#FFFFFF` | `#1B1B1E` | kartu |
+| `--muted` | `#52525B` | `#A1A1AA` | teks sekunder |
+| `--line` | `#E4E4E7` | `#2E2E33` | border |
 
 Kontras (sudah dicek, WCAG AA ≥ 4.5:1):
 - Teks putih di `#3B82F6` cuma **3.7:1 ❌** → tombol utama di light mode pakai latar `#2563EB` dengan teks putih (**5.2:1 ✅**). `#3B82F6` dipakai untuk aksen, bukan latar teks kecil.
-- Link di latar `#F1F5FF`: pakai `#2563EB` (**4.7:1 ✅**), bukan `#3B82F6` (3.4:1 ❌).
-- Dark mode: tombol `#60A5FA` dengan teks `#0B1B3F`, link `#60A5FA` di `#0B1B3F` (**6.7:1 ✅**).
-- Teks utama `#0B1B3F` di `#F1F5FF` = **15.5:1 ✅**, teks sekunder `#475569` = **6.9:1 ✅**.
+- Link di latar putih: pakai `#2563EB` (**5.2:1 ✅**), bukan `#3B82F6` (3.7:1 ❌).
+- Dark mode: tombol `#60A5FA` dengan teks `#0B1B3F`, link `#60A5FA` di `#121214` (**7.4:1 ✅**).
+- Teks utama `#0B1B3F` di putih = **16.9:1 ✅**, teks sekunder `#52525B` = **7.7:1 ✅**.
 
 Catatan: biru di file logo tampil sedikit lebih terang daripada `#3B82F6`. Itu wajar, logo tidak perlu diwarnai ulang.
 
-Default tema **light** (`#F1F5FF`). Petakan token ke tema Tailwind/shadcn (`primary` = `--primary-strong` untuk tombol).
+Default tema **light** (putih), tidak ikut sistem. Petakan token ke tema Tailwind/shadcn (`primary` = `--primary-strong` untuk tombol).
 
 ## Tipografi
 - Judul: **Plus Jakarta Sans** 800, tracking sedikit negatif (selaras dengan wordmark yang tebal dan membulat).
@@ -72,8 +72,8 @@ Default tema **light** (`#F1F5FF`). Petakan token ke tema Tailwind/shadcn (`prim
 - Kode & angka harga: **JetBrains Mono**.
 
 ## Gaya visual
-- Latar `#F1F5FF` bersih, banyak ruang kosong, kartu putih.
-- Sudut membulat (radius 12–16px, ikon aplikasi ~24%), border tipis `--line`, bayangan halus kebiruan.
-- Blok kode bergaya terminal gelap (`#0B1B3F`) dengan tombol copy.
+- Latar putih bersih, bukan kebiruan. Biru hanya untuk aksen (tombol, link, ikon). Kartu putih dengan border abu tipis.
+- Sudut membulat (radius 12–16px, ikon aplikasi ~24%), border tipis `--line`, bayangan halus netral.
+- Blok kode bergaya terminal gelap (`#18181B`) dengan tombol copy.
 - Ikon: lucide-react, stroke tipis, warna `--ink` atau `--primary`.
 - Hindari gradient ramai, glassmorphism berlebihan, dan warna di luar palet.

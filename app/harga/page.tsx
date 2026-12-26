@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PriceCatalog from "@/components/PriceCatalog";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { MIN_TOPUP_IDR, PRICES_UPDATED_AT, REGISTER_URL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
 
@@ -33,10 +32,10 @@ export default function HargaPage() {
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {payment.map((p) => (
             <li key={p.title}>
-              <Card className="h-full gap-0 rounded-2xl p-6 text-base">
+              <div className="panel h-full">
                 <h3 className="text-lg">{p.title}</h3>
                 <p className="mt-2 text-muted-foreground">{p.body}</p>
-              </Card>
+              </div>
             </li>
           ))}
         </ul>

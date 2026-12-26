@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   openGraph: { title, description, siteName: "Jagoanpod", locale: "id_ID", type: "website" },
 };
 
-// Pasang class `dark` sebelum paint: pilihan user di localStorage, kalau belum ada ikut sistem.
-const themeScript = `try{var t=localStorage.theme;if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+// Default terang. Class `dark` dipasang sebelum paint hanya kalau user memilihnya lewat toggle.
+const themeScript = `try{if(localStorage.theme==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Slot analytics: taruh script analytics di sini nanti. */}
       </head>
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col sm:text-[17px]">
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-foreground"

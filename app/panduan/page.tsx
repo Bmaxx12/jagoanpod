@@ -20,7 +20,7 @@ export default function PanduanPage() {
       <ul className="mt-10 grid gap-4 md:grid-cols-3">
         {guides.map((g) => (
           <li key={g.href}>
-            <Link href={g.href} className="flex h-full flex-col rounded-2xl border bg-card p-6 hover:border-brand">
+            <Link href={g.href} className="panel flex h-full flex-col hover:border-brand">
               <h2 className="text-2xl">{g.title}</h2>
               <p className="mt-2 flex-1 text-muted-foreground">{g.body}</p>
               <span className="mt-4 font-bold text-primary">Baca panduan →</span>

@@ -1,5 +1,4 @@
 import { BookOpen, Plug, QrCode, Wallet } from "lucide-react";
-import { Card } from "@/components/ui/card";
 
 const reasons = [
   { icon: QrCode, title: "Bayar Rupiah via QRIS", body: "Nggak perlu kartu kredit." },
@@ -15,11 +14,11 @@ export default function Why() {
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {reasons.map(({ icon: Icon, title, body }) => (
           <li key={title}>
-            <Card className="h-full gap-0 rounded-2xl p-6 text-base">
+            <div className="panel h-full">
               <Icon className="size-6 text-brand" strokeWidth={1.75} aria-hidden />
               <h3 className="mt-4 text-lg">{title}</h3>
               <p className="mt-2 text-muted-foreground">{body}</p>
-            </Card>
+            </div>
           </li>
         ))}
       </ul>

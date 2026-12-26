@@ -1,34 +1,51 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import { SUPPORT_EMAIL } from "@/lib/config";
+import { DASHBOARD_URL, SUPPORT_EMAIL } from "@/lib/config";
 
-const links = [
-  { href: "/harga/", label: "Harga" },
-  { href: "/panduan/", label: "Panduan" },
-  { href: "/ketentuan/", label: "Ketentuan" },
-  { href: "/privasi/", label: "Privasi" },
+const columns = [
+  { title: "Produk", links: [
+    { href: "/", label: "Beranda" },
+    { href: "/harga/", label: "Harga" },
+    { href: "/#integrasi", label: "Integrasi" },
+    { href: DASHBOARD_URL, label: "Dashboard" },
+  ] },
+  { title: "Panduan", links: [
+    { href: "/panduan/", label: "Semua panduan" },
+    { href: "/panduan/cursor/", label: "Cursor" },
+    { href: "/panduan/claude-code/", label: "Claude Code" },
+    { href: "/panduan/openai-sdk/", label: "OpenAI SDK" },
+  ] },
+  { title: "Bantuan", links: [
+    { href: `mailto:${SUPPORT_EMAIL}`, label: SUPPORT_EMAIL },
+    { href: "/ketentuan/", label: "Ketentuan" },
+    { href: "/privasi/", label: "Privasi" },
+  ] },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t bg-card">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 md:flex-row md:justify-between">
-        <div>
+    <footer className="border-t">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 py-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-3 text-sm text-muted-foreground">Satu key, semua AI. Bayar QRIS.</p>
-        </div>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-            {links.map((l) => (
-              <li key={l.href}><Link href={l.href} className="hover:text-primary">{l.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <div className="space-y-2 text-sm text-muted-foreground">
-          <p><a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-primary">{SUPPORT_EMAIL}</a></p>
           {/* TODO: jadikan link setelah akun sosmed resmi ada */}
-          <p>@jagoanpod</p>
+          <p className="mt-2 text-sm text-muted-foreground">@jagoanpod</p>
         </div>
+        {columns.map((c) => (
+          <nav key={c.title} aria-label={c.title}>
+            <h2 className="text-sm">{c.title}</h2>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              {c.links.map((l) => (
+                <li key={l.label}>
+                  {l.href.startsWith("/")
+                    ? <Link href={l.href} className="hover:text-primary">{l.label}</Link>
+                    : <a href={l.href} className="hover:text-primary">{l.label}</a>}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
       <p className="border-t px-4 py-4 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Jagoanpod</p>
     </footer>

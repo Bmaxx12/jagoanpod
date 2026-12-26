@@ -33,7 +33,7 @@ export default function PriceCatalog() {
         {found.length ? `${found.length} model` : "Model nggak ketemu. Coba kata lain."}
       </p>
       {found.length > 0 && (
-        <div tabIndex={0} role="region" aria-label="Tabel harga semua model" className="mt-4 overflow-x-auto rounded-2xl border bg-card">
+        <div tabIndex={0} role="region" aria-label="Tabel harga semua model" className="mt-4 overflow-x-auto rounded-2xl border bg-card shadow-sm">
           <table className="w-full text-left text-sm">
             <thead className="text-xs text-muted-foreground">
               <tr>
