@@ -30,6 +30,7 @@ const toolMenu: typeof modelMenu = {
     { href: "/docs/#cursor", title: "Cursor", body: "Pasang base URL dan API key di editor Cursor.", tag: "Editor" },
     { href: "/docs/#claude-code", title: "Claude Code", body: "Jalankan Claude Code pakai saldo Jagoanpod.", tag: "Terminal" },
     { href: "/docs/#quickstart", title: "OpenAI SDK", body: "Panggil model dari kode Python atau JavaScript.", tag: "SDK" },
+    { href: "/integrasi/template/", title: "Template project", body: "Project siap pakai, tinggal isi API key.", tag: "Segera" },
   ],
   more: [{ href: "/#integrasi", title: "Semua alat", body: "Contoh setting buat Cline, Continue, n8n, dan lainnya." }],
 };

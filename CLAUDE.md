@@ -67,6 +67,7 @@ app/
   page.tsx            # landing utama
   harga/page.tsx
   paket/page.tsx
+  integrasi/template/page.tsx # template project, isi dari data/templates.ts
   model/page.tsx              # kartu semua model + filter
   docs/page.tsx               # satu halaman docs, contoh kode di components/docs/samples.ts
   ketentuan/page.tsx
@@ -84,6 +85,7 @@ components/
 data/
   models.ts   # daftar model & harga (snapshot, lihat PRD)
   faq.ts
+  templates.ts # template project, kosong = "segera hadir"
   packages.ts # salinan paket token yang aktif di router, disamakan manual
 lib/
   config.ts
