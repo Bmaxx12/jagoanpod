@@ -30,13 +30,13 @@ Kerjakan berurutan. Setelah tiap fase: `npm run build` + `npm run lint` harus lo
 - [x] 21. Rakit di `app/page.tsx`, cek tampilan di 360px, 768px, 1280px, light & dark
 
 ## Fase 4 — Halaman lain
-- [ ] 22. `/harga` (tabel lengkap + pencarian client-side + cara bayar)
-- [ ] 23. `/panduan` (index)
-- [ ] 24. `/panduan/cursor`
-- [ ] 25. `/panduan/claude-code`
-- [ ] 26. `/panduan/openai-sdk`
-- [ ] 27. `/ketentuan` dan `/privasi` (draf + banner)
-- [ ] 28. `not-found.tsx`
+- [x] 22. `/harga` (tabel lengkap + pencarian client-side + cara bayar)
+- [x] 23. `/panduan` (index)
+- [x] 24. `/panduan/cursor`
+- [x] 25. `/panduan/claude-code`
+- [x] 26. `/panduan/openai-sdk`
+- [x] 27. `/ketentuan` dan `/privasi` (draf + banner)
+- [x] 28. `not-found.tsx`
 
 ## Fase 5 — SEO & rilis
 - [ ] 29. `metadata` per halaman + `og.png`

@@ -1,0 +1,74 @@
+"use client";
+
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { models } from "@/data/models";
+import { formatRupiah } from "@/lib/format";
+
+const providers = [...new Set(models.map((m) => m.provider))];
+const formatK = (k: number) => `${k.toLocaleString("id-ID")}K`;
+const cell = "px-2 py-4 first:pl-3 last:pr-3 sm:px-5 sm:first:pl-5 sm:last:pr-5";
+const num = `${cell} text-right font-mono text-[13px] whitespace-nowrap sm:text-sm`;
+// Di HP kolom ini disembunyikan supaya harga langsung kelihatan: provider ada di judul grup, context di bawah nama.
+const wide = "hidden sm:table-cell";
+
+/** Tabel semua model, dikelompokkan per provider, dengan filter nama. */
+export default function PriceCatalog() {
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const found = models.filter((m) => m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
+
+  return (
+    <>
+      <label htmlFor="cari-model" className="block font-semibold">Cari model</label>
+      <Input
+        id="cari-model"
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="mis. claude atau flash"
+        className="mt-2 h-11 max-w-sm bg-card px-4"
+      />
+      <p role="status" className="mt-2 text-sm text-muted-foreground">
+        {found.length ? `${found.length} model` : "Model nggak ketemu. Coba kata lain."}
+      </p>
+      {found.length > 0 && (
+        <div tabIndex={0} role="region" aria-label="Tabel harga semua model" className="mt-4 overflow-x-auto rounded-2xl border bg-card">
+          <table className="w-full text-left text-sm">
+            <thead className="text-xs text-muted-foreground">
+              <tr>
+                <th scope="col" className={cell}>Model</th>
+                <th scope="col" className={`${cell} ${wide}`}>Provider</th>
+                <th scope="col" className={`${cell} ${wide} text-right`}>Context</th>
+                <th scope="col" className={`${cell} text-right`}>Input / 1 jt token</th>
+                <th scope="col" className={`${cell} text-right`}>Output / 1 jt token</th>
+              </tr>
+            </thead>
+            {providers.map((provider) => {
+              const rows = found.filter((m) => m.provider === provider);
+              return rows.length > 0 && (
+                <tbody key={provider} className="divide-y border-t">
+                  <tr className="bg-muted/50">
+                    <th scope="rowgroup" colSpan={5} className="px-3 py-2 font-bold sm:px-5">{provider}</th>
+                  </tr>
+                  {rows.map((m) => (
+                    <tr key={m.id}>
+                      <th scope="row" className={`${cell} font-mono font-medium break-words sm:whitespace-nowrap`}>
+                        {m.id}
+                        <span className="block text-xs font-normal text-muted-foreground sm:hidden">Context {formatK(m.contextK)}</span>
+                      </th>
+                      <td className={`${cell} ${wide}`}>{m.provider}</td>
+                      <td className={`${num} ${wide}`}>{formatK(m.contextK)}</td>
+                      <td className={num}>{formatRupiah(m.inputIdrPer1M)}</td>
+                      <td className={num}>{m.outputIdrPer1M === null ? "–" : formatRupiah(m.outputIdrPer1M)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              );
+            })}
+          </table>
+        </div>
+      )}
+    </>
+  );
+}
