@@ -40,7 +40,7 @@ Kerjakan berurutan. Setelah tiap fase: `npm run build` + `npm run lint` harus lo
 
 ## Fase 5 — SEO & rilis
 - [ ] 29. `metadata` per halaman + `og.png`
-- [ ] 30. `sitemap.ts` dan `robots.ts` (kompatibel static export)
+- [x] 30. `sitemap.ts` dan `robots.ts` (kompatibel static export)
 - [ ] 31. Audit aksesibilitas & Lighthouse mobile (target ≥ 90)
 - [ ] 32. Cek ulang: tidak ada review/statistik/partner palsu, tidak menyebut SumoRouter/Sumopod, semua URL dari `lib/config.ts`
 - [ ] 33. `npm run build`, uji `out/` secara lokal (`npx serve out`), cek semua link daftar/masuk membuka dashboard
