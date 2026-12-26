@@ -42,11 +42,9 @@ Website di-deploy sebagai **static export** ke shared hosting cPanel (folder `ou
 Semua URL eksternal hanya didefinisikan di `lib/config.ts`. Jangan hardcode URL di komponen.
 
 ```ts
-// TODO: ganti SITE_URL dengan domain asli Jagoanpod setelah domain aktif
-export const SITE_URL = "https://jagoanpod.example";
+export const SITE_URL = "https://jagoanpod.id";
 // Alamat dashboard + API yang aktif sekarang.
-// TODO: ganti ke https://router.<domain-asli> setelah custom domain dipasang
-export const ROUTER_URL = "https://sr-ac2568.jkt11.sumopod.my.id";
+export const ROUTER_URL = "https://router.jagoanpod.id";
 export const API_BASE_URL = `${ROUTER_URL}/v1`;   // untuk OpenAI SDK, Cursor
 export const ANTHROPIC_BASE_URL = ROUTER_URL;      // untuk Anthropic SDK, Claude Code (tanpa /v1)
 export const REGISTER_URL = `${ROUTER_URL}/register`;

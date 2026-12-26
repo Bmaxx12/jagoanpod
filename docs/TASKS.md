@@ -47,7 +47,8 @@ Kerjakan berurutan. Setelah tiap fase: `npm run build` + `npm run lint` harus lo
 - [ ] 34. Tulis `README.md`: cara dev, build, dan upload isi `out/` ke folder addon domain di cPanel
 
 ## Nanti (setelah domain & custom domain aktif)
-- [ ] Ganti `SITE_URL`, `ROUTER_URL`, dan `SUPPORT_EMAIL` di `lib/config.ts`, lalu build & upload ulang
+- [x] Ganti `SITE_URL` dan `ROUTER_URL` di `lib/config.ts`
+- [ ] Ganti `SUPPORT_EMAIL` di `lib/config.ts` kalau email domain sudah ada
 - [ ] Ubah `IDR_PER_USD` di `lib/config.ts` kalau kurs di router berubah (harga dan model lain sudah ikut otomatis)
 - [ ] Sesekali perbarui cadangan `data/models.ts` + `PRICES_UPDATED_AT`; model baru perlu entri di sini supaya punya nama rapi / tampil sebagai populer
 - [ ] Label diskon live: isi `CORS_ORIGIN` di router dengan domain landing page

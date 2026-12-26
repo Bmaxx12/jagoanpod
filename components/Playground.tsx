@@ -9,14 +9,14 @@ import { formatRupiah } from "@/lib/format";
 
 const formats = {
   OpenAI: { path: "/v1/chat/completions", code: (m: string) => `curl ${API_BASE_URL}/chat/completions \\
-  -H "Authorization: Bearer sk-..." \\
+  -H "Authorization: Bearer $JAGOANPOD_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "${m}",
     "messages": [{"role": "user", "content": "Halo!"}]
   }'` },
   Anthropic: { path: "/v1/messages", code: (m: string) => `curl ${ANTHROPIC_BASE_URL}/v1/messages \\
-  -H "x-api-key: sk-..." \\
+  -H "x-api-key: $JAGOANPOD_API_KEY" \\
   -H "anthropic-version: 2023-06-01" \\
   -H "Content-Type: application/json" \\
   -d '{
