@@ -4,7 +4,7 @@ const reasons = [
   { icon: QrCode, title: "Bayar Rupiah via QRIS", body: "Nggak perlu kartu kredit." },
   { icon: Plug, title: "Satu endpoint", body: "Kompatibel dengan format OpenAI & Anthropic." },
   { icon: Wallet, title: "Prabayar", body: "Bayar sesuai pemakaian, tanpa langganan." },
-  { icon: BookOpen, title: "Ramah pemula", body: "Ada panduan langkah demi langkah dan support bahasa Indonesia." },
+  { icon: BookOpen, title: "Ramah pemula", body: "Ada docs langkah demi langkah dan support bahasa Indonesia." },
 ];
 
 export default function Why() {

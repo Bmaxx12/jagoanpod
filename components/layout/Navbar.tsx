@@ -14,7 +14,7 @@ type Item = { href: string; title: string; body: string; tag?: React.ReactNode; 
 // `more` tampil di bawah garis pemisah.
 const modelMenu: { items: Item[]; more: Item[] } = {
   items: [
-    { href: "/harga/", title: "Semua model", body: "Lihat semua model aktif, lengkap dengan context dan harganya.", tag: <ModelCount /> },
+    { href: "/model/", title: "Semua model", body: "Bandingkan kemampuan, context, dan harga semua model.", tag: <ModelCount /> },
     { href: "/#harga", title: "Model populer", body: "Model pilihan buat mulai ngoding dan bikin aplikasi.", tag: "Populer" },
     { href: "/promo/", title: "Promo", body: "Bonus saldo dan diskon model yang lagi aktif.", tag: visiblePromos.length ? `${visiblePromos.length} aktif` : undefined, strong: true },
   ],
@@ -28,9 +28,9 @@ const modelMenu: { items: Item[]; more: Item[] } = {
 
 const toolMenu: typeof modelMenu = {
   items: [
-    { href: "/panduan/cursor/", title: "Cursor", body: "Pasang base URL dan API key di editor Cursor.", tag: "Editor" },
-    { href: "/panduan/claude-code/", title: "Claude Code", body: "Jalankan Claude Code pakai saldo Jagoanpod.", tag: "Terminal" },
-    { href: "/panduan/openai-sdk/", title: "OpenAI SDK", body: "Panggil model dari kode Python atau JavaScript.", tag: "SDK" },
+    { href: "/docs/#cursor", title: "Cursor", body: "Pasang base URL dan API key di editor Cursor.", tag: "Editor" },
+    { href: "/docs/#claude-code", title: "Claude Code", body: "Jalankan Claude Code pakai saldo Jagoanpod.", tag: "Terminal" },
+    { href: "/docs/#quickstart", title: "OpenAI SDK", body: "Panggil model dari kode Python atau JavaScript.", tag: "SDK" },
   ],
   more: [{ href: "/#integrasi", title: "Semua alat", body: "Contoh setting buat Cline, Continue, n8n, dan lainnya." }],
 };
@@ -85,7 +85,7 @@ export default function Navbar() {
           <Dropdown label="Model" menu={modelMenu} />
           <li><Link href="/harga/" className={navItem}>Harga</Link></li>
           <Dropdown label="Integrasi" menu={toolMenu} />
-          <li><Link href="/panduan/" className={navItem}>Panduan</Link></li>
+          <li><Link href="/docs/" className={navItem}>Docs</Link></li>
           <li><a href={DASHBOARD_URL} className={navItem}>Dashboard</a></li>
         </ul>
         <div className="flex items-center gap-2 lg:ml-auto">
@@ -112,7 +112,7 @@ export default function Navbar() {
               </ul>
               <ul className="mt-2 border-t pt-2">
                 <li><Link href="/harga/" className={mobileLink}>Harga</Link></li>
-                <li><Link href="/panduan/" className={mobileLink}>Panduan</Link></li>
+                <li><Link href="/docs/" className={mobileLink}>Docs</Link></li>
                 <li><a href={DASHBOARD_URL} className={mobileLink}>Dashboard</a></li>
                 <li><a href={LOGIN_URL} className={mobileLink}>Masuk</a></li>
               </ul>

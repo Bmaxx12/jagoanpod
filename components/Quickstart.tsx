@@ -7,11 +7,11 @@ import { ANTHROPIC_BASE_URL, API_BASE_URL } from "@/lib/config";
 
 // TODO: verifikasi langkah di aplikasi terbaru
 const tools = [
-  { name: "Cursor", kind: "Editor kode", guide: "/panduan/cursor/", hint: "Settings → Models → isi OpenAI API Key, lalu aktifkan Override OpenAI Base URL.",
+  { name: "Cursor", kind: "Editor kode", guide: "/docs/#cursor", hint: "Settings → Models → isi OpenAI API Key, lalu aktifkan Override OpenAI Base URL.",
     code: `Base URL: ${API_BASE_URL}\nAPI Key:  sk-...\nModel:    claude-sonnet-5-5` },
-  { name: "Claude Code", kind: "Agen coding di terminal", guide: "/panduan/claude-code/", hint: "Set dua environment variable, lalu jalankan claude. Contoh ini untuk macOS / Linux.",
+  { name: "Claude Code", kind: "Agen coding di terminal", guide: "/docs/#claude-code", hint: "Set dua environment variable, lalu jalankan claude. Contoh ini untuk macOS / Linux.",
     code: `export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL}"\nexport ANTHROPIC_AUTH_TOKEN="sk-..."\nclaude --model claude-sonnet-5-5` },
-  { name: "OpenAI SDK", kind: "Python & JavaScript", guide: "/panduan/openai-sdk/", hint: "Cukup ganti base URL dan API key.",
+  { name: "OpenAI SDK", kind: "Python & JavaScript", guide: "/docs/#quickstart", hint: "Cukup ganti base URL dan API key.",
     code: `import OpenAI from "openai";\n\nconst client = new OpenAI({\n  baseURL: "${API_BASE_URL}",\n  apiKey: "sk-...",\n});` },
   { name: "Anthropic SDK", kind: "Python & JavaScript", hint: "Pakai base URL tanpa /v1.",
     code: `import Anthropic from "@anthropic-ai/sdk";\n\nconst client = new Anthropic({\n  baseURL: "${ANTHROPIC_BASE_URL}",\n  apiKey: "sk-...",\n});` },
@@ -47,7 +47,7 @@ export default function Quickstart() {
         <h3 className="text-base">Mulai cepat · {t.name}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{t.hint}</p>
         <div className="mt-4"><CodeBlock code={t.code} label={t.name} /></div>
-        {t.guide && <Link href={t.guide} className="mt-4 inline-block text-sm font-bold text-primary hover:underline">Panduan lengkap {t.name} →</Link>}
+        {t.guide && <Link href={t.guide} className="mt-4 inline-block text-sm font-bold text-primary hover:underline">Docs {t.name} →</Link>}
       </div>
     </div>
   );

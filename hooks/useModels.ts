@@ -12,6 +12,8 @@ type ApiModel = {
   owned_by: string;
   mode: string;
   context_length: number;
+  supports_vision?: boolean;
+  supports_reasoning?: boolean;
   pricing: ApiPrice;
   pricing_long_context?: (ApiPrice & { threshold_tokens: number }) | null;
 };
@@ -42,6 +44,8 @@ function toModel(m: ApiModel): Model {
     long: long ? { aboveK: long.threshold_tokens / 1000, ...price(long) } : undefined,
     type: m.mode === "embedding" ? "embedding" : "chat",
     popular: known?.popular,
+    vision: m.supports_vision,
+    reasoning: m.supports_reasoning,
   };
 }
 

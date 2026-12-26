@@ -48,10 +48,11 @@ Kerjakan berurutan. Setelah tiap fase: `npm run build` + `npm run lint` harus lo
 
 ## Nanti (setelah domain & custom domain aktif)
 - [x] Ganti `SITE_URL` dan `ROUTER_URL` di `lib/config.ts`
+- [ ] Isi `SUPPORT_WHATSAPP` di `lib/config.ts` supaya tombol WhatsApp tampil di website live
 - [ ] Ganti `SUPPORT_EMAIL` di `lib/config.ts` kalau email domain sudah ada
 - [ ] Ubah `IDR_PER_USD` di `lib/config.ts` kalau kurs di router berubah (harga dan model lain sudah ikut otomatis)
 - [ ] Sesekali perbarui cadangan `data/models.ts` + `PRICES_UPDATED_AT`; model baru perlu entri di sini supaya punya nama rapi / tampil sebagai populer
 - [ ] Label diskon live: isi `CORS_ORIGIN` di router dengan domain landing page
-- [ ] Verifikasi langkah panduan Cursor & Claude Code
+- [ ] Verifikasi langkah Docs untuk Cursor, Claude Code, Cline, dan Continue
 - [ ] Konfirmasi jawaban FAQ bertanda DRAF
 - [ ] Halaman SEO kata kunci

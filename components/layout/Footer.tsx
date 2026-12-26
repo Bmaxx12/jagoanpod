@@ -5,16 +5,17 @@ import { DASHBOARD_URL, SUPPORT_EMAIL } from "@/lib/config";
 const columns = [
   { title: "Produk", links: [
     { href: "/", label: "Beranda" },
+    { href: "/model/", label: "Model" },
     { href: "/harga/", label: "Harga" },
     { href: "/promo/", label: "Promo" },
     { href: "/#integrasi", label: "Integrasi" },
     { href: DASHBOARD_URL, label: "Dashboard" },
   ] },
-  { title: "Panduan", links: [
-    { href: "/panduan/", label: "Semua panduan" },
-    { href: "/panduan/cursor/", label: "Cursor" },
-    { href: "/panduan/claude-code/", label: "Claude Code" },
-    { href: "/panduan/openai-sdk/", label: "OpenAI SDK" },
+  { title: "Docs", links: [
+    { href: "/docs/", label: "Mulai cepat" },
+    { href: "/docs/#cursor", label: "Cursor" },
+    { href: "/docs/#claude-code", label: "Claude Code" },
+    { href: "/docs/#error", label: "Kode error" },
   ] },
   { title: "Bantuan", links: [
     { href: `mailto:${SUPPORT_EMAIL}`, label: SUPPORT_EMAIL },

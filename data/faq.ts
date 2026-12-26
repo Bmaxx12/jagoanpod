@@ -20,7 +20,7 @@ export const faqs: Faq[] = [
   {
     q: "Model apa aja yang tersedia?",
     a: "Ada Claude Sonnet 5.5, GPT-5.6 Terra, Gemini 3.8 Flash, DeepSeek V4 Flash, dan lainnya.",
-    link: { href: "/harga/", label: "Lihat semua model & harga" },
+    link: { href: "/model/", label: "Lihat semua model" },
   },
   {
     q: "Apakah isi prompt saya disimpan?",
@@ -34,7 +34,7 @@ export const faqs: Faq[] = [
   {
     q: "Bisa dipakai di Cursor / Claude Code?",
     a: "Bisa. Tinggal ganti base URL dan API key.",
-    link: { href: "/panduan/", label: "Ikuti panduannya" },
+    link: { href: "/docs/#coding-agents", label: "Lihat caranya di Docs" },
   },
   {
     q: "Kena error 401 / 429?",

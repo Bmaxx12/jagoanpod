@@ -4,3 +4,7 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.jagoanpod\.id$ [NC]
 RewriteRule ^ https://jagoanpod.id%{REQUEST_URI} [L,R=301]
+# Panduan sudah pindah ke Docs
+RewriteRule ^panduan/claude-code/?$ /docs/#claude-code [L,NE,R=301]
+RewriteRule ^panduan/cursor/?$ /docs/#cursor [L,NE,R=301]
+RewriteRule ^panduan(/.*)?$ /docs/ [L,R=301]

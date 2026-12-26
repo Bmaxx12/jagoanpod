@@ -67,10 +67,8 @@ app/
   page.tsx            # landing utama
   harga/page.tsx
   promo/page.tsx
-  panduan/page.tsx            # index panduan
-  panduan/cursor/page.tsx
-  panduan/claude-code/page.tsx
-  panduan/openai-sdk/page.tsx
+  model/page.tsx              # kartu semua model + filter
+  docs/page.tsx               # satu halaman docs, contoh kode di components/docs/samples.ts
   ketentuan/page.tsx
   privasi/page.tsx
   sitemap.ts
