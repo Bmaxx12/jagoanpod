@@ -113,7 +113,7 @@ app-icons/    # favicon.ico, icon.png, apple-icon.png → salin ke app/ saat set
 ## Kualitas
 - Mobile-first, rapi dari 360px sampai desktop lebar.
 - Aksesibilitas: HTML semantik, kontras sesuai `docs/BRAND.md`, `alt` pada gambar, fokus keyboard terlihat, link "lewati ke konten".
-- Dark mode via class `dark` (toggle di navbar), default selalu terang (putih), tidak ikut sistem.
+- Dark mode via class `dark` (toggle di navbar), default selalu gelap (hitam), tidak ikut sistem.
 - SEO: `metadata` per halaman (title, description, openGraph), `sitemap.ts`, `robots.ts`, satu `<h1>` per halaman.
 - Minim JavaScript di client: default server component, `"use client"` hanya untuk interaksi (toggle tema, copy, tabs, accordion, pencarian harga).
 

@@ -21,12 +21,12 @@ export const metadata: Metadata = {
   openGraph: { title, description, siteName: "Jagoanpod", locale: "id_ID", type: "website" },
 };
 
-// Default terang. Class `dark` dipasang sebelum paint hanya kalau user memilihnya lewat toggle.
-const themeScript = `try{if(localStorage.theme==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+// Default gelap (class `dark` di <html>). Dilepas sebelum paint kalau user memilih terang lewat toggle.
+const themeScript = `try{if(localStorage.theme==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" suppressHydrationWarning className={`${jakarta.variable} ${jetbrains.variable} h-full antialiased`}>
+    <html lang="id" suppressHydrationWarning className={`dark ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Slot analytics: taruh script analytics di sini nanti. */}

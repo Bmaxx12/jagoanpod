@@ -64,7 +64,7 @@ Kontras (sudah dicek, WCAG AA ≥ 4.5:1):
 
 Catatan: biru di file logo tampil sedikit lebih terang daripada `#3B82F6`. Itu wajar, logo tidak perlu diwarnai ulang.
 
-Default tema **light** (putih), tidak ikut sistem. Petakan token ke tema Tailwind/shadcn (`primary` = `--primary-strong` untuk tombol).
+Default tema **dark** (hitam), tidak ikut sistem. Mode light tetap putih, bukan kebiruan. Petakan token ke tema Tailwind/shadcn (`primary` = `--primary-strong` untuk tombol).
 
 ## Tipografi
 - Judul: **Plus Jakarta Sans** 800, tracking sedikit negatif (selaras dengan wordmark yang tebal dan membulat).
