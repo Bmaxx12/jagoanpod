@@ -18,16 +18,16 @@ Kerjakan berurutan. Setelah tiap fase: `npm run build` + `npm run lint` harus lo
 - [x] 11. `layout.tsx`: metadata default, skip link, Navbar, Footer, slot analytics (komentar)
 
 ## Fase 3 — Landing
-- [ ] 12. `data/models.ts` (persis dari PRD bagian 5) dan `data/faq.ts`
-- [ ] 13. `CodeBlock` dengan tombol copy
-- [ ] 14. Hero (dengan tabs contoh request OpenAI / Anthropic)
-- [ ] 15. Cara kerja
-- [ ] 16. Kenapa Jagoanpod
-- [ ] 17. Harga ringkas
-- [ ] 18. Integrasi
-- [ ] 19. FAQ
-- [ ] 20. CTA penutup
-- [ ] 21. Rakit di `app/page.tsx`, cek tampilan di 360px, 768px, 1280px, light & dark
+- [x] 12. `data/models.ts` (persis dari PRD bagian 5) dan `data/faq.ts`
+- [x] 13. `CodeBlock` dengan tombol copy
+- [x] 14. Hero (dengan tabs contoh request OpenAI / Anthropic)
+- [x] 15. Cara kerja
+- [x] 16. Kenapa Jagoanpod
+- [x] 17. Harga ringkas
+- [x] 18. Integrasi
+- [x] 19. FAQ
+- [x] 20. CTA penutup
+- [x] 21. Rakit di `app/page.tsx`, cek tampilan di 360px, 768px, 1280px, light & dark
 
 ## Fase 4 — Halaman lain
 - [ ] 22. `/harga` (tabel lengkap + pencarian client-side + cara bayar)
