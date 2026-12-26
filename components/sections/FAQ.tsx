@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/config";
 
 export default function FAQ() {
   return (
-    <section aria-labelledby="faq" className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-14 md:grid-cols-[1fr_2fr]">
+    <section aria-labelledby="faq" className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-14 md:grid-cols-[1fr_2fr]">
       <div>
         <h2 id="faq" className="text-3xl">Pertanyaan yang sering muncul</h2>
         <p className="mt-4 text-muted-foreground">

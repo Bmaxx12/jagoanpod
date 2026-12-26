@@ -14,7 +14,7 @@ const guides = [
 
 export default function PanduanPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-14">
       <h1 className="text-4xl">Panduan</h1>
       <p className="mt-3 text-lg text-muted-foreground">Pilih alat yang kamu pakai, lalu ikuti langkahnya satu per satu.</p>
       <ul className="mt-10 grid gap-4 md:grid-cols-3">

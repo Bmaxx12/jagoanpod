@@ -26,14 +26,17 @@ const formats = {
 };
 type Format = keyof typeof formats;
 
+const sample = { input: 1420, output: 186 }; // jumlah token contoh untuk hitungan biaya
 const picks = models.filter((m) => m.popular);
-const pill = "shrink-0 rounded-full border px-2 py-1 sm:px-3";
+const pill = "shrink-0 rounded-lg border px-2 py-1 sm:px-3";
 const line = <span className="h-px min-w-2 flex-1 border-t border-dashed border-muted-foreground" />;
 
 /** Hero: pilih format & model, contoh kode ikut berubah. Tidak mengirim request. */
 export default function Playground() {
   const [format, setFormat] = useState<Format>("OpenAI");
   const [model, setModel] = useState(picks[0]);
+  const outputPrice = model.outputIdrPer1M ?? 0;
+  const cost = (sample.input * model.inputIdrPer1M + sample.output * outputPrice) / 1_000_000;
 
   return (
     <div className="rounded-2xl border bg-card shadow-sm">
@@ -70,19 +73,24 @@ export default function Playground() {
               type="button"
               aria-pressed={m.id === model.id}
               onClick={() => setModel(m)}
-              className={`rounded-full border px-3 py-1.5 font-mono text-xs ${m.id === model.id ? "border-primary bg-primary text-primary-foreground" : "hover:border-brand"}`}
+              className={`rounded-lg border px-3 py-2 font-mono text-xs ${m.id === model.id ? "border-primary bg-primary/10 font-bold text-primary" : "hover:border-brand"}`}
             >
               {m.id}
             </button>
           ))}
         </div>
 
-        <CodeBlock code={formats[format].code(model.id)} label={format} />
+        <CodeBlock code={formats[format].code(model.id)} label={format} highlight={model.id} />
 
-        <p className="font-mono text-xs leading-relaxed text-muted-foreground">
-          {model.name} · Input {formatRupiah(model.inputIdrPer1M)}
-          {model.outputIdrPer1M !== null && ` · Output ${formatRupiah(model.outputIdrPer1M)}`} / 1 jt token (per {PRICES_UPDATED_AT})
-        </p>
+        <div className="rounded-xl border bg-muted/60 p-4">
+          <p className="font-mono text-xs leading-relaxed text-muted-foreground">
+            Input <b className="text-foreground">{formatRupiah(model.inputIdrPer1M)}</b> · Output <b className="text-foreground">{formatRupiah(outputPrice)}</b> / 1 jt token
+          </p>
+          <p className="mt-1.5 text-sm">
+            Contoh: {sample.input.toLocaleString("id-ID")} token input + {sample.output} output = <b>{formatRupiah(cost)}</b>
+          </p>
+          <p className="mt-1.5 text-xs text-muted-foreground">Harga per {PRICES_UPDATED_AT}</p>
+        </div>
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="border-t">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 py-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-4 py-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-3 text-sm text-muted-foreground">Satu key, semua AI. Bayar QRIS.</p>

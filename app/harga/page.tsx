@@ -17,7 +17,7 @@ const payment = [
 
 export default function HargaPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-14">
       <h1 className="text-4xl">Harga</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">Bayar per token yang kamu pakai. Semua harga dalam Rupiah.</p>
 

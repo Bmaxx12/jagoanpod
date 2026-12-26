@@ -9,7 +9,7 @@ const reasons = [
 
 export default function Why() {
   return (
-    <section aria-labelledby="kenapa" className="mx-auto w-full max-w-6xl px-4 py-14">
+    <section aria-labelledby="kenapa" className="mx-auto w-full max-w-7xl px-4 py-14">
       <h2 id="kenapa" className="text-3xl">Kenapa Jagoanpod</h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {reasons.map(({ icon: Icon, title, body }) => (

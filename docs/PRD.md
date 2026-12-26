@@ -26,9 +26,9 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
    - H1: "Satu API key, semua model AI."
    - Sub: "Top-up pakai QRIS mulai Rp10.000. Langsung pakai di Cursor, Claude Code, atau aplikasi kamu, tanpa kartu kredit."
    - Tombol utama: "Daftar sekarang" → `REGISTER_URL`
-   - Tombol kedua: "Lihat panduan" → `/panduan`
-   - Visual kanan: blok kode contoh request dengan tabs **OpenAI** (`API_BASE_URL/chat/completions`) dan **Anthropic** (`ANTHROPIC_BASE_URL/v1/messages`), model contoh `claude-sonnet-5-5`. Dekorasi tipis motif ✦ dan swoosh dari logo.
-   - TIDAK ada angka statistik pengguna/token.
+   - Tombol kedua: "Salin untuk agent" → salin instruksi setup (base URL, daftar model, arti error) untuk ditempel ke AI agent
+   - Visual kanan: blok kode contoh request dengan tabs **OpenAI** (`API_BASE_URL/chat/completions`) dan **Anthropic** (`ANTHROPIC_BASE_URL/v1/messages`), model contoh `claude-sonnet-5-5`. Pengunjung bisa ganti model; harga dan contoh biaya ikut berubah.
+   - Baris angka: hanya fakta dari data sendiri (jumlah model, pemilik model, minimal top-up). TIDAK ada angka statistik pengguna/token.
 
 2. **Cara kerja (3 langkah)**
    1. Top-up QRIS — "Bayar dari m-banking atau e-wallet mana aja, mulai Rp10.000."

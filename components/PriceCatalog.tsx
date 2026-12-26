@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { Input } from "@/components/ui/input";
 import { models } from "@/data/models";
-import { formatRupiah } from "@/lib/format";
+import { formatRupiah, modelAnchor } from "@/lib/format";
 
 const providers = [...new Set(models.map((m) => m.provider))];
 const formatK = (k: number) => `${k.toLocaleString("id-ID")}K`;
@@ -15,6 +16,17 @@ const wide = "hidden sm:table-cell";
 /** Tabel semua model, dikelompokkan per provider, dengan filter nama. */
 export default function PriceCatalog() {
   const [query, setQuery] = useState("");
+
+  // Link ke baris tertentu harus tetap ketemu walau tabel sedang difilter.
+  useEffect(() => {
+    const showTarget = () => {
+      flushSync(() => setQuery("")); // baris harus sudah ada sebelum di-scroll
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    };
+    window.addEventListener("hashchange", showTarget);
+    return () => window.removeEventListener("hashchange", showTarget);
+  }, []);
+
   const q = query.trim().toLowerCase();
   const found = models.filter((m) => m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
 
@@ -47,12 +59,12 @@ export default function PriceCatalog() {
             {providers.map((provider) => {
               const rows = found.filter((m) => m.provider === provider);
               return rows.length > 0 && (
-                <tbody key={provider} className="divide-y border-t">
+                <tbody key={provider} id={provider.toLowerCase()} className="scroll-mt-20 divide-y border-t">
                   <tr className="bg-muted/50">
                     <th scope="rowgroup" colSpan={5} className="px-3 py-2 font-bold sm:px-5">{provider}</th>
                   </tr>
                   {rows.map((m) => (
-                    <tr key={m.id}>
+                    <tr key={m.id} id={modelAnchor(m.id)} className="scroll-mt-32 target:bg-primary/10">
                       <th scope="row" className={`${cell} font-mono font-medium break-words sm:whitespace-nowrap`}>
                         {m.id}
                         <span className="block text-xs font-normal text-muted-foreground sm:hidden">Context {formatK(m.contextK)}</span>

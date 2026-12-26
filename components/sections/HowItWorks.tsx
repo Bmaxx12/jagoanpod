@@ -45,7 +45,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section aria-labelledby="cara-kerja" className="mx-auto w-full max-w-6xl px-4 py-14">
+    <section aria-labelledby="cara-kerja" className="mx-auto w-full max-w-7xl px-4 py-14">
       <h2 id="cara-kerja" className="text-3xl">Cara kerjanya</h2>
       <p className="mt-2 text-muted-foreground">Isi saldo lewat QRIS, bikin key, lalu kirim request ke satu base URL.</p>
       <ol className="mt-8 grid gap-4 md:grid-cols-3">

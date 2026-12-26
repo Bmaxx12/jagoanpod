@@ -10,7 +10,7 @@ export default function ThemeToggle() {
     try { localStorage.theme = dark ? "dark" : "light"; } catch {}
   };
   return (
-    <Button variant="ghost" size="icon" className="size-10" onClick={toggle} aria-label="Ganti tema terang/gelap">
+    <Button variant="outline" size="icon" className="size-10 bg-transparent hover:border-brand" onClick={toggle} aria-label="Ganti tema terang/gelap">
       <Sun className="hidden size-5 dark:block" aria-hidden />
       <Moon className="size-5 dark:hidden" aria-hidden />
     </Button>

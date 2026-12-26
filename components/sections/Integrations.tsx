@@ -2,7 +2,7 @@ import Quickstart from "@/components/Quickstart";
 
 export default function Integrations() {
   return (
-    <section id="integrasi" aria-labelledby="integrasi-judul" className="mx-auto w-full max-w-6xl scroll-mt-16 px-4 py-14">
+    <section id="integrasi" aria-labelledby="integrasi-judul" className="mx-auto w-full max-w-7xl scroll-mt-16 px-4 py-14">
       <h2 id="integrasi-judul" className="text-3xl">Bisa dipakai di</h2>
       <p className="mt-2 text-muted-foreground">Arahkan alat kamu ke base URL Jagoanpod. Salin, tempel, selesai.</p>
       <div className="mt-8"><Quickstart /></div>
