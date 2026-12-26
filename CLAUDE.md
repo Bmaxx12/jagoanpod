@@ -66,6 +66,7 @@ app/
   layout.tsx          # font, metadata default, Navbar, Footer
   page.tsx            # landing utama
   harga/page.tsx
+  promo/page.tsx
   panduan/page.tsx            # index panduan
   panduan/cursor/page.tsx
   panduan/claude-code/page.tsx
@@ -85,6 +86,7 @@ components/
 data/
   models.ts   # daftar model & harga (snapshot, lihat PRD)
   faq.ts
+  promos.ts   # promo asli; entri `example: true` hanya tampil di dev
 lib/
   config.ts
   format.ts   # format Rupiah

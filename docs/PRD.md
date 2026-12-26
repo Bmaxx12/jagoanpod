@@ -66,6 +66,11 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
 - Bagian "Cara bayar": QRIS, minimal Rp10.000, saldo dalam Rupiah, tanpa langganan.
 - Teks kecil: "Harga per {PRICES_UPDATED_AT}. Harga terbaru selalu ada di dashboard."
 
+### 4.2b Promo `/promo`
+- Kartu promo dari `data/promos.ts`: judul, ringkasan, syarat, tanggal berakhir, tombol.
+- Hanya promo asli yang tampil di website live. Entri `example: true` cuma muncul di `npm run dev`.
+- Kalau kosong: tampilkan "Belum ada promo aktif".
+
 ### 4.3 Panduan `/panduan`
 Index kartu menuju tiap panduan. Semua panduan memakai URL dari `lib/config.ts` dan diberi komentar `{/* TODO: verifikasi langkah di aplikasi terbaru */}`.
 

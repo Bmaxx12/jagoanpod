@@ -3,6 +3,7 @@ import { ChevronDown, Menu } from "lucide-react";
 import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { models } from "@/data/models";
+import { visiblePromos } from "@/data/promos";
 import { DASHBOARD_URL, LOGIN_URL, REGISTER_URL } from "@/lib/config";
 import MenuDetails from "./MenuDetails";
 import ModelSearch from "./ModelSearch";
@@ -16,7 +17,8 @@ const count = (provider: string) => `${models.filter((m) => m.provider === provi
 const modelMenu: { items: Item[]; more: Item[] } = {
   items: [
     { href: "/harga/", title: "Semua model", body: "Lihat semua model aktif, lengkap dengan context dan harganya.", tag: String(models.length) },
-    { href: "/#harga", title: "Model populer", body: "Model pilihan buat mulai ngoding dan bikin aplikasi.", tag: "Populer", strong: true },
+    { href: "/#harga", title: "Model populer", body: "Model pilihan buat mulai ngoding dan bikin aplikasi.", tag: "Populer" },
+    { href: "/promo/", title: "Promo", body: "Bonus saldo dan diskon model yang lagi aktif.", tag: visiblePromos.length ? `${visiblePromos.length} aktif` : undefined, strong: true },
   ],
   more: [
     { href: "/harga/#anthropic", title: "Claude", body: "Model dari Anthropic.", tag: count("Anthropic") },
