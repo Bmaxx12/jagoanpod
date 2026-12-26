@@ -56,7 +56,7 @@ export default function PaketPage() {
         </>
       )}
 
-      <section aria-labelledby="cara-beli" className="mt-14 max-w-2xl">
+      {packages.length > 0 && <section aria-labelledby="cara-beli" className="mt-14 max-w-2xl">
         <h2 id="cara-beli" className="text-2xl">Cara beli</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5">
           <li><a href={REGISTER_URL} className="font-bold text-primary underline underline-offset-4">Daftar akun</a> atau masuk ke dashboard.</li>
@@ -66,7 +66,7 @@ export default function PaketPage() {
         <p className="mt-5 text-sm text-muted-foreground">
           Mau pakai model lain? Top-up saldo aja dan bayar sesuai pemakaian. <Link href="/harga/" className="font-bold text-primary underline underline-offset-4">Lihat harga model</Link>
         </p>
-      </section>
+      </section>}
     </div>
   );
 }

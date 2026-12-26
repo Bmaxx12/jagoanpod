@@ -13,15 +13,5 @@ export type TokenPackage = {
 // untuk publik, jadi samakan manual lalu build ulang tiap ada paket yang diubah, diaktifkan, atau dimatikan.
 export const PACKAGES_UPDATED_AT = "27 Desember 2026";
 
-export const packages: TokenPackage[] = [
-  {
-    id: "cicip-deepseek",
-    name: "Cicip DeepSeek 1,8 Juta Token",
-    description: "Buat coba pertama kali. Cocok untuk chat dan tugas ringan.",
-    priceIdr: 10000,
-    tokens: 1_800_000,
-    models: ["deepseek-v4.1-flash-1017"],
-    validDays: 7,
-    maxPerUser: 1,
-  },
-];
+// Kosong = halaman Paket menampilkan "Belum ada paket yang dijual".
+export const packages: TokenPackage[] = [];
