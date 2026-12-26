@@ -66,7 +66,7 @@ app/
   layout.tsx          # font, metadata default, Navbar, Footer
   page.tsx            # landing utama
   harga/page.tsx
-  promo/page.tsx
+  paket/page.tsx
   model/page.tsx              # kartu semua model + filter
   docs/page.tsx               # satu halaman docs, contoh kode di components/docs/samples.ts
   ketentuan/page.tsx
@@ -84,7 +84,7 @@ components/
 data/
   models.ts   # daftar model & harga (snapshot, lihat PRD)
   faq.ts
-  promos.ts   # promo asli; entri `example: true` hanya tampil di dev
+  packages.ts # salinan paket token yang aktif di router, disamakan manual
 lib/
   config.ts
   format.ts   # format Rupiah

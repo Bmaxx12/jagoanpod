@@ -7,7 +7,7 @@ const columns = [
     { href: "/", label: "Beranda" },
     { href: "/model/", label: "Model" },
     { href: "/harga/", label: "Harga" },
-    { href: "/promo/", label: "Promo" },
+    { href: "/paket/", label: "Paket" },
     { href: "/#integrasi", label: "Integrasi" },
     { href: DASHBOARD_URL, label: "Dashboard" },
   ] },

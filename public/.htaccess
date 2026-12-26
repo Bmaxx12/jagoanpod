@@ -8,3 +8,5 @@ RewriteRule ^ https://jagoanpod.id%{REQUEST_URI} [L,R=301]
 RewriteRule ^panduan/claude-code/?$ /docs/#claude-code [L,NE,R=301]
 RewriteRule ^panduan/cursor/?$ /docs/#cursor [L,NE,R=301]
 RewriteRule ^panduan(/.*)?$ /docs/ [L,R=301]
+# Promo diganti Paket
+RewriteRule ^promo(/.*)?$ /paket/ [L,R=301]

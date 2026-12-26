@@ -3,7 +3,7 @@ import { ChevronDown, Menu } from "lucide-react";
 import Logo from "@/components/Logo";
 import ModelCount from "@/components/ModelCount";
 import { Button } from "@/components/ui/button";
-import { visiblePromos } from "@/data/promos";
+import { packages } from "@/data/packages";
 import { DASHBOARD_URL, LOGIN_URL, REGISTER_URL } from "@/lib/config";
 import MenuDetails from "./MenuDetails";
 import ModelSearch from "./ModelSearch";
@@ -15,8 +15,7 @@ type Item = { href: string; title: string; body: string; tag?: React.ReactNode; 
 const modelMenu: { items: Item[]; more: Item[] } = {
   items: [
     { href: "/model/", title: "Semua model", body: "Bandingkan kemampuan, context, dan harga semua model.", tag: <ModelCount /> },
-    { href: "/#harga", title: "Model populer", body: "Model pilihan buat mulai ngoding dan bikin aplikasi.", tag: "Populer" },
-    { href: "/promo/", title: "Promo", body: "Bonus saldo dan diskon model yang lagi aktif.", tag: visiblePromos.length ? `${visiblePromos.length} aktif` : undefined, strong: true },
+    { href: "/paket/", title: "Paket", body: "Jatah token sekali bayar buat model pilihan.", tag: packages.length ? `${packages.length} paket` : undefined, strong: true },
   ],
   more: [
     { href: "/harga/#anthropic", title: "Claude", body: "Model dari Anthropic.", tag: <ModelCount provider="Anthropic" /> },

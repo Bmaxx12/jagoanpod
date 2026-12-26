@@ -67,10 +67,10 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
 - Bagian "Cara bayar": QRIS, minimal Rp10.000, saldo dalam Rupiah, tanpa langganan.
 - Teks kecil: "Harga per {waktu pengecekan live, atau PRICES_UPDATED_AT}. Harga terbaru selalu ada di dashboard."
 
-### 4.2b Promo `/promo`
-- Kartu promo dari `data/promos.ts`: judul, ringkasan, syarat, tanggal berakhir, tombol.
-- Hanya promo asli yang tampil di website live. Entri `example: true` cuma muncul di `npm run dev`.
-- Kalau kosong: tampilkan "Belum ada promo aktif".
+### 4.2b Paket `/paket` (pengganti Promo)
+- Kartu paket token dari `data/packages.ts`: nama, harga, jumlah token, masa aktif, batas beli, model, tombol beli ke `PACKAGES_URL`.
+- Isinya salinan paket yang aktif di router. Data paket di router butuh login, jadi tidak bisa live.
+- Jangan klaim "lebih hemat": dibanding bayar per token, hasilnya tergantung rasio input/output.
 
 ### 4.2c Model `/model`
 - Kartu semua model dari data live: nama, ID + tombol salin, harga input/output, kemampuan, context.
