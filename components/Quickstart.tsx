@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import CodeBlock from "./CodeBlock";
+import ToolIcon from "./ToolIcon";
 import { ANTHROPIC_BASE_URL, API_BASE_URL } from "@/lib/config";
 
 // TODO: verifikasi langkah di aplikasi terbaru
@@ -35,10 +36,13 @@ export default function Quickstart() {
               type="button"
               aria-pressed={i === active}
               onClick={() => setActive(i)}
-              className={`h-full w-full rounded-xl border bg-card p-3.5 text-left hover:border-brand ${i === active ? "border-primary ring-1 ring-primary" : ""}`}
+              className={`flex h-full w-full items-center gap-3 rounded-xl border bg-card p-3 text-left hover:border-brand ${i === active ? "border-primary ring-1 ring-primary" : ""}`}
             >
-              <span className="block font-bold">{tool.name}</span>
-              <span className="block text-xs text-muted-foreground">{tool.kind}</span>
+              <ToolIcon name={tool.name} />
+              <span className="min-w-0">
+                <span className="block leading-snug font-bold">{tool.name}</span>
+                <span className="block text-xs text-muted-foreground">{tool.kind}</span>
+              </span>
             </button>
           </li>
         ))}
