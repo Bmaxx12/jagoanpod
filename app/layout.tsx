@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: "%s — Jagoanpod" },
   description,
+  verification: { google: "gkBnXvPcJs8yAysS5QjJiBDvaW7pEsdJ7Y6fLZui3MM" }, // Google Search Console
   openGraph: { title, description, siteName: "Jagoanpod", locale: "id_ID", type: "website" },
 };
 
