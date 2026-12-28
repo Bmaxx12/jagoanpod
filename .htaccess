@@ -1,0 +1,32 @@
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Tanpa ini hosting mengirim no-store untuk semua file. HTML selalu dicek ulang ke server.
+  Header always unset Cache-Control
+  Header set Cache-Control "no-cache"
+  # Nama file JS, CSS, dan font berubah tiap isinya berubah, jadi aman disimpan setahun.
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.jagoanpod\.id$ [NC]
+RewriteRule ^ https://jagoanpod.id%{REQUEST_URI} [L,R=301]
+# Panduan sudah pindah ke Docs
+RewriteRule ^panduan/claude-code/?$ /docs/#claude-code [L,NE,R=301]
+RewriteRule ^panduan/cursor/?$ /docs/#cursor [L,NE,R=301]
+RewriteRule ^panduan(/.*)?$ /docs/ [L,R=301]
+# Promo diganti Paket
+RewriteRule ^promo(/.*)?$ /paket/ [L,R=301]

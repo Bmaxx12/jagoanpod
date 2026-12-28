@@ -1,0 +1,28 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/25dmlw7i89fa3.js"
+4:"/_next/static/chunks/0uc7aeyujwqad.js"
+5:"/_next/static/chunks/2xs2-fnm_bh44.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+c:I[5500,["$3","$4","$5"],"Image"]
+d:I[22016,["$3","$4","$5"],""]
+e:I[97367,["$3","$4","$5"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4","$5"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4","$5"],"$14"]
+16:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"mx-auto w-full max-w-7xl px-4 py-14","children":[["$","h1",null,{"className":"text-4xl","children":"Paket token"}],["$","p",null,{"className":"mt-3 max-w-2xl text-lg text-muted-foreground","children":"Sekali bayar, langsung dapat jatah token untuk model tertentu. Tanpa langganan."}],["$","div",null,{"className":"panel mt-10 flex flex-col items-center py-14 text-center","children":[["$","$Lc",null,{"src":"/brand/jagoanpod-app-icon-blue-sm.png","width":192,"height":192,"alt":"","className":"size-20"}],["$","h2",null,{"className":"mt-6 text-2xl","children":"Belum ada paket yang dijual"}],["$","p",null,{"className":"mt-2 max-w-md text-muted-foreground","children":"Kamu tetap bisa top-up saldo dan bayar sesuai pemakaian."}],["$","$Ld",null,{"href":"/harga/","children":"Lihat harga","data-slot":"button","data-variant":"default","data-size":"default","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:brightness-95 gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 mt-6 h-12 px-6 font-bold","ref":null}]]}],false]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$a"}}]]
+1:[["children",{"s":"paket","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Paket — Jagoanpod"}],["$","meta","1",{"name":"description","content":"Paket token Jagoanpod: sekali bayar dalam Rupiah, dapat jatah token untuk model AI pilihan dengan masa aktif yang jelas."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"canonical","href":"https://jagoanpod.id/paket/"}],["$","meta","4",{"name":"google-site-verification","content":"gkBnXvPcJs8yAysS5QjJiBDvaW7pEsdJ7Y6fLZui3MM"}],["$","meta","5",{"property":"og:title","content":"Paket — Jagoanpod"}],["$","meta","6",{"property":"og:description","content":"Paket token Jagoanpod: sekali bayar dalam Rupiah, dapat jatah token untuk model AI pilihan dengan masa aktif yang jelas."}],["$","meta","7",{"property":"og:url","content":"https://jagoanpod.id/paket/"}],["$","meta","8",{"property":"og:site_name","content":"Jagoanpod"}],["$","meta","9",{"property":"og:locale","content":"id_ID"}],["$","meta","10",{"property":"og:image","content":"https://jagoanpod.id/og.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Jagoanpod — Satu key, semua AI. Bayar QRIS."}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Paket — Jagoanpod"}],["$","meta","17",{"name":"twitter:description","content":"Paket token Jagoanpod: sekali bayar dalam Rupiah, dapat jatah token untuk model AI pilihan dengan masa aktif yang jelas."}],["$","meta","18",{"name":"twitter:image","content":"https://jagoanpod.id/og.png"}],["$","meta","19",{"name":"twitter:image:alt","content":"Jagoanpod — Satu key, semua AI. Bayar QRIS."}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.3h15ni8b7qjen.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/icon.png?icon.2no0ibuvvbv0w.png","sizes":"192x192","type":"image/png"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1jowc310bl3l6.png","sizes":"180x180","type":"image/png"}],["$","$L16","25",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$a"}},"u":"$@18","b":"rt1CM027dCSfmJggbxaqx"}
+10:null
+18:true
+a:300
+a:C
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"
