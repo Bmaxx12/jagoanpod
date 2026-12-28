@@ -18,7 +18,7 @@ export default function PriceTable() {
         </thead>
         <tbody className="divide-y">
           {models.map((m) => (
-            <tr key={m.id}>
+            <tr key={m.id} data-reveal="left">
               <th scope="row" className="px-3 py-4 font-semibold sm:px-5">
                 {m.name}
                 <span className="block font-mono text-xs font-normal text-muted-foreground">{m.id}</span>

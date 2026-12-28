@@ -10,12 +10,12 @@ const reasons = [
 export default function Why() {
   return (
     <section aria-labelledby="kenapa" className="mx-auto w-full max-w-7xl px-4 py-14">
-      <h2 id="kenapa" className="text-3xl">Kenapa Jagoanpod</h2>
+      <h2 data-reveal="left" id="kenapa" className="text-3xl">Kenapa Jagoanpod</h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {reasons.map(({ icon: Icon, title, body }) => (
-          <li key={title}>
+          <li key={title} data-reveal="up">
             <div className="panel h-full">
-              <Icon className="size-6 text-brand" strokeWidth={1.75} aria-hidden />
+              <Icon className="bump size-6 text-brand" strokeWidth={1.75} aria-hidden />
               <h3 className="mt-4 text-lg">{title}</h3>
               <p className="mt-2 text-muted-foreground">{body}</p>
             </div>

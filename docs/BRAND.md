@@ -75,7 +75,7 @@ Default tema **dark** (hitam), tidak ikut sistem. Mode light tetap putih, bukan 
 
 ## Gaya visual
 - Latar putih dengan tekstur titik abu tipis (`--dot` di `app/globals.css`), bukan kebiruan. Biru hanya untuk aksen (tombol, link, ikon). Kartu putih dengan border abu tipis.
-- Animasi tipis dan CSS saja (bagian akhir `app/globals.css`), wajib mati saat `prefers-reduced-motion`. Cahaya biru di hero hanya untuk mode gelap.
+- Animasi di bagian akhir `app/globals.css`; efek muncul saat scroll lewat atribut `data-reveal` di dalam `components/Reveal.tsx`, wajib mati saat `prefers-reduced-motion`. Cahaya biru di hero hanya untuk mode gelap.
 - Sudut membulat (radius 12–16px, ikon aplikasi ~24%), border tipis `--line`, bayangan halus netral.
 - Blok kode bergaya terminal gelap (`#18181B`) dengan tombol copy.
 - Ikon: lucide-react, stroke tipis, warna `--ink` atau `--primary`.

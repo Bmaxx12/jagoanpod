@@ -31,7 +31,7 @@ export default function Quickstart() {
     <div className="grid items-start gap-4 md:grid-cols-[1fr_1.4fr]">
       <ul aria-label="Pilih alat" className="grid grid-cols-2 gap-2">
         {tools.map((tool, i) => (
-          <li key={tool.name} className="last:odd:col-span-2">
+          <li key={tool.name} data-reveal="zoom" className="last:odd:col-span-2">
             <button
               type="button"
               aria-pressed={i === active}
@@ -47,7 +47,7 @@ export default function Quickstart() {
           </li>
         ))}
       </ul>
-      <div className="panel min-w-0" aria-live="polite">
+      <div data-reveal="right" className="panel min-w-0" aria-live="polite">
         <h3 className="text-base">Mulai cepat · {t.name}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{t.hint}</p>
         <div className="mt-4"><CodeBlock code={t.code} label={t.name} /></div>

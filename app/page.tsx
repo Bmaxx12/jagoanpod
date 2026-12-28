@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Reveal from "@/components/Reveal";
 import Hero from "@/components/sections/Hero";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Why from "@/components/sections/Why";
@@ -14,14 +15,14 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div className="reveal">
+      <Reveal>
         <HowItWorks />
         <Why />
         <Pricing />
         <Integrations />
         <FAQ />
         <CTA />
-      </div>
+      </Reveal>
     </>
   );
 }

@@ -46,12 +46,12 @@ const steps = [
 export default function HowItWorks() {
   return (
     <section aria-labelledby="cara-kerja" className="mx-auto w-full max-w-7xl px-4 py-14">
-      <h2 id="cara-kerja" className="text-3xl">Cara kerjanya</h2>
-      <p className="mt-2 text-muted-foreground">Isi saldo lewat QRIS, bikin key, lalu kirim request ke satu base URL.</p>
+      <h2 data-reveal="left" id="cara-kerja" className="text-3xl">Cara kerjanya</h2>
+      <p data-reveal="left" className="mt-2 text-muted-foreground">Isi saldo lewat QRIS, bikin key, lalu kirim request ke satu base URL.</p>
       <ol className="mt-8 grid gap-4 md:grid-cols-3">
         {steps.map((s, i) => (
-          <li key={s.title} className="panel flex flex-col">
-            <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-primary font-mono font-bold text-primary-foreground">{i + 1}</span>
+          <li key={s.title} data-reveal="up" className="panel flex flex-col">
+            <span aria-hidden className="bump flex size-9 items-center justify-center rounded-full bg-primary font-mono font-bold text-primary-foreground">{i + 1}</span>
             <h3 className="mt-4 text-xl">{s.title}</h3>
             <ul className="mt-2 flex-1 space-y-1 text-sm text-muted-foreground">
               {s.points.map((p) => <li key={p}>{p}</li>)}
