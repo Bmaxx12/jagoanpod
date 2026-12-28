@@ -117,5 +117,31 @@
 
 /* Kartu dipakai di banyak tempat; satu class lebih jelas dari utility berulang. */
 @utility panel {
-  @apply rounded-2xl border bg-card p-6 shadow-sm;
+  @apply rounded-2xl border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-brand/60;
+}
+
+/* Animasi: CSS saja, dan mati total kalau user memilih "kurangi gerakan" di perangkatnya. */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes breathe { 50% { opacity: 0.5; transform: scale(0.9); } } /* mengecil, bukan membesar: supaya tidak memicu scroll samping */
+@keyframes pop { from { opacity: 0.2; transform: scale(0.96); } }
+/* Titik jalan di paruh pertama siklus; garis kedua diberi jeda setengah siklus. */
+@keyframes travel { 0% { transform: translateX(0); opacity: 1; } 45% { transform: translateX(100%); opacity: 1; } 46%, 100% { transform: translateX(100%); opacity: 0; } }
+
+.packet { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.6s ease-out both; }
+  .breathe { animation: breathe 9s ease-in-out infinite; }
+  .pop { animation: pop 0.35s ease-out; }
+  .packet { animation: travel 2.4s linear infinite; }
+  .packet-late { animation-delay: 1.2s; }
+
+  /* Isi section muncul saat di-scroll. Browser yang belum mendukung langsung menampilkannya. */
+  @supports (animation-timeline: view()) {
+    .reveal > section > * {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
 }

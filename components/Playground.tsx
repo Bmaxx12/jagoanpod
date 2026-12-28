@@ -29,7 +29,16 @@ type Format = keyof typeof formats;
 
 const sample = { input: 1420, output: 186 }; // jumlah token contoh untuk hitungan biaya
 const pill = "shrink-0 rounded-lg border px-2 py-1 sm:px-3";
-const line = <span className="h-px min-w-2 flex-1 border-t border-dashed border-muted-foreground" />;
+
+/** Garis putus-putus dengan titik "request" yang jalan. */
+function Line({ late }: { late?: boolean }) {
+  return (
+    <span className="relative flex h-2 min-w-2 flex-1 items-center overflow-hidden">
+      <span className="w-full border-t border-dashed border-muted-foreground" />
+      <span className={`packet absolute inset-0 ${late ? "packet-late" : ""}`}><span className="block size-2 rounded-full bg-brand" /></span>
+    </span>
+  );
+}
 
 /** Hero: pilih format & model, contoh kode ikut berubah. Tidak mengirim request. */
 export default function Playground() {
@@ -64,10 +73,10 @@ export default function Playground() {
       <div className="space-y-4 p-4 sm:p-5">
         <div aria-hidden className="flex items-center gap-1.5 text-[11px] font-bold sm:gap-2 sm:text-xs">
           <span className={pill}>Aplikasi kamu</span>
-          {line}
+          <Line />
           <span className={`${pill} border-primary bg-primary text-primary-foreground`}>Jagoanpod</span>
-          {line}
-          <span className={pill}>{model.provider}</span>
+          <Line late />
+          <span key={model.id} className={`${pill} pop`}>{model.provider}</span>
         </div>
 
         <div role="group" aria-label="Pilih model" className="flex flex-wrap gap-2">
@@ -86,7 +95,7 @@ export default function Playground() {
 
         <CodeBlock code={formats[format].code(model.id)} label={format} highlight={model.id} />
 
-        <div className="rounded-xl border bg-muted/60 p-4">
+        <div key={model.id} className="pop rounded-xl border bg-muted/60 p-4">
           <p className="font-mono text-xs leading-relaxed text-muted-foreground">
             Input <b className="text-foreground">{formatRupiah(model.inputIdrPer1M)}</b> · Output <b className="text-foreground">{formatRupiah(outputPrice)}</b> / 1 jt token
           </p>
