@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Legal from "@/components/Legal";
 import { MAX_TOPUP_IDR, MIN_TOPUP_IDR, SUPPORT_EMAIL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Ketentuan Layanan",
   description: "Draf ketentuan layanan Jagoanpod.",
-  robots: { index: false }, // TODO: hapus setelah isinya final
-};
+  path: "/ketentuan/",
+  noindex: true, // TODO: hapus setelah isinya final
+});
 
 export default function KetentuanPage() {
   return (

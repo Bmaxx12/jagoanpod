@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import PriceCatalog from "@/components/PriceCatalog";
 import PriceDate from "@/components/PriceDate";
 import { Button } from "@/components/ui/button";
 import { MIN_TOPUP_IDR, REGISTER_URL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Harga",
   description: "Harga semua model AI di Jagoanpod dalam Rupiah per 1 juta token. Prabayar pakai QRIS, tanpa langganan.",
-};
+  path: "/harga/",
+});
 
 const payment = [
   { title: "Bayar pakai QRIS", body: `Dari m-banking atau e-wallet, minimal ${formatRupiah(MIN_TOPUP_IDR)}.` },
@@ -26,6 +27,7 @@ export default function HargaPage() {
         <h2 id="semua-model" className="mb-4 text-2xl">Semua model</h2>
         <PriceCatalog />
         <p className="mt-3 text-sm text-muted-foreground">Harga per <PriceDate />. Harga terbaru selalu ada di dashboard. Tanda &gt;100K berarti tarif untuk prompt di atas 100 ribu token.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Baca dan tulis cache cuma berlaku kalau request kamu memakai prompt caching, misalnya di Claude Code.</p>
       </section>
 
       <section aria-labelledby="cara-bayar" className="mt-14">

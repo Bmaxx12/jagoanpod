@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import ModelGrid from "@/components/ModelGrid";
 import PriceDate from "@/components/PriceDate";
 import { getDiscounts } from "@/lib/discounts";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Model",
   description: "Semua model AI di Jagoanpod: Claude, GPT, Gemini, dan DeepSeek, lengkap dengan kemampuan, context, dan harga Rupiah.",
-};
+  path: "/model/",
+});
 
 export default async function ModelPage() {
   const discounts = await getDiscounts();

@@ -19,7 +19,7 @@ export default function CodeTabs({ samples }: { samples: Sample[] }) {
           type="button"
           aria-pressed={v === value}
           onClick={() => set(v)}
-          className={`rounded-lg border px-3 py-2 text-sm font-semibold ${v === value ? "border-primary bg-primary/10 text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+          className={`rounded-lg border px-3 py-2 text-sm font-semibold ${v === value ? "border-primary bg-primary/5 text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
         >
           {v}
         </button>

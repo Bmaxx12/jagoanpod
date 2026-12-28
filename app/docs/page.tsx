@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import CodeBlock from "@/components/CodeBlock";
 import CodeTabs from "@/components/docs/CodeTabs";
@@ -7,11 +6,13 @@ import * as code from "@/components/docs/samples";
 import { Button } from "@/components/ui/button";
 import { ANTHROPIC_BASE_URL, API_BASE_URL, DASHBOARD_URL, MIN_TOPUP_IDR, REGISTER_URL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Docs",
   description: "Dokumentasi API Jagoanpod: mulai cepat, autentikasi, endpoint, streaming, Claude Code, Cursor, dan arti kode error.",
-};
+  path: "/docs/",
+});
 
 const a = "font-bold text-primary underline";
 const C = ({ children }: { children: React.ReactNode }) => <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.88em] break-words">{children}</code>;
@@ -20,7 +21,7 @@ function Endpoint({ path, children }: { path: string; children: React.ReactNode 
   return (
     <div className="rounded-2xl border bg-card p-4">
       <p className="flex flex-wrap items-center gap-2 font-mono text-sm font-bold">
-        <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs text-primary">POST</span>
+        <span className="rounded-md bg-primary/5 px-2 py-0.5 text-xs text-primary">POST</span>
         <span className="break-all">{path}</span>
       </p>
       <p className="mt-2 text-muted-foreground">{children}</p>

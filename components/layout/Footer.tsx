@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import { packages } from "@/data/packages";
 import { DASHBOARD_URL, SUPPORT_EMAIL } from "@/lib/config";
 
 const columns = [
@@ -7,7 +8,7 @@ const columns = [
     { href: "/", label: "Beranda" },
     { href: "/model/", label: "Model" },
     { href: "/harga/", label: "Harga" },
-    { href: "/paket/", label: "Paket" },
+    ...(packages.length ? [{ href: "/paket/", label: "Paket" }] : []),
     { href: "/#integrasi", label: "Integrasi" },
     { href: DASHBOARD_URL, label: "Dashboard" },
   ] },

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -6,11 +5,14 @@ import { Button } from "@/components/ui/button";
 import { packages, PACKAGES_UPDATED_AT } from "@/data/packages";
 import { PACKAGES_URL, REGISTER_URL } from "@/lib/config";
 import { formatRupiah } from "@/lib/format";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Paket",
   description: "Paket token Jagoanpod: sekali bayar dalam Rupiah, dapat jatah token untuk model AI pilihan dengan masa aktif yang jelas.",
-};
+  path: "/paket/",
+  noindex: packages.length === 0,
+});
 
 const formatTokens = (n: number) => `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} juta token`;
 
@@ -22,7 +24,7 @@ export default function PaketPage() {
 
       {packages.length === 0 ? (
         <div className="panel mt-10 flex flex-col items-center py-14 text-center">
-          <Image src="/brand/jagoanpod-app-icon-blue.png" width={512} height={512} alt="" className="size-20" />
+          <Image src="/brand/jagoanpod-app-icon-blue-sm.png" width={192} height={192} alt="" className="size-20" />
           <h2 className="mt-6 text-2xl">Belum ada paket yang dijual</h2>
           <p className="mt-2 max-w-md text-muted-foreground">Kamu tetap bisa top-up saldo dan bayar sesuai pemakaian.</p>
           <Button asChild className="mt-6 h-12 px-6 font-bold"><Link href="/harga/">Lihat harga</Link></Button>

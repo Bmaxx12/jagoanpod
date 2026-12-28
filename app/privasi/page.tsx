@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Legal from "@/components/Legal";
 import { SUPPORT_EMAIL } from "@/lib/config";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Kebijakan Privasi",
   description: "Draf kebijakan privasi Jagoanpod.",
-  robots: { index: false }, // TODO: hapus setelah isinya final
-};
+  path: "/privasi/",
+  noindex: true, // TODO: hapus setelah isinya final
+});
 
 export default function PrivasiPage() {
   return (

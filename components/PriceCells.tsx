@@ -1,15 +1,17 @@
 import type { Model } from "@/data/models";
 import { formatRupiah } from "@/lib/format";
 
-const show = (idr: number | null) => (idr === null ? "–" : formatRupiah(idr));
+const show = (idr: number | null | undefined) => (idr == null ? "–" : formatRupiah(idr));
 
-/** Harga input atau output. Tarif prompt panjang ada di baris kedua, mis. ">100K: Rp10.920". */
-export function Price({ model, kind }: { model: Model; kind: "inputIdrPer1M" | "outputIdrPer1M" }) {
+type Kind = "inputIdrPer1M" | "outputIdrPer1M" | "cacheReadIdrPer1M" | "cacheWriteIdrPer1M";
+
+/** Harga input, output, atau cache. Tarif prompt panjang ada di baris kedua, mis. ">100K: Rp10.920". */
+export function Price({ model, kind }: { model: Model; kind: Kind }) {
   const { long } = model;
   return (
     <>
       {show(model[kind])}
-      {long && long[kind] !== null && (
+      {long && long[kind] != null && (
         <span className="mt-1 block text-[11px] font-normal text-muted-foreground sm:text-xs">
           <span aria-hidden className="block sm:inline">&gt;{long.aboveK}K: </span>
           <span className="sr-only">, prompt di atas {long.aboveK} ribu token: </span>

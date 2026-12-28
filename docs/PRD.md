@@ -70,6 +70,7 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
 ### 4.2b Paket `/paket` (pengganti Promo)
 - Kartu paket token dari `data/packages.ts`: nama, harga, jumlah token, masa aktif, batas beli, model, tombol beli ke `PACKAGES_URL`.
 - Isinya salinan paket yang aktif di router. Data paket di router butuh login, jadi tidak bisa live.
+- Kosong = `noindex` dan tidak tampil di menu, footer, atau sitemap. Otomatis muncul setelah ada isinya.
 - Jangan klaim "lebih hemat": dibanding bayar per token, hasilnya tergantung rasio input/output.
 
 ### 4.2c Model `/model`
@@ -80,7 +81,7 @@ Pembeda yang ditonjolkan: **gampang mulainya** (panduan langkah demi langkah unt
 - Kemampuan hanya dari data API. Logo asli model dipakai sebagai penanda, dengan keterangan bukan partner resmi.
 
 ### 4.2d Template project `/integrasi/template`
-- Isi dari `data/templates.ts`. Kosong = "Template segera hadir". Hapus badge "Segera" di Navbar setelah ada isinya.
+- Isi dari `data/templates.ts`. Kosong = "Template segera hadir", halamannya `noindex` dan tidak tampil di menu atau sitemap. Otomatis muncul setelah ada isinya.
 
 ### 4.3 Docs `/docs`
 Satu halaman dengan daftar isi bernomor: mulai cepat, autentikasi, endpoint, chat completions, kirim gambar, Responses API, Anthropic Messages, streaming, coding agents (Claude Code, Cursor, Cline, Continue), error. Semua URL dari `lib/config.ts`. Base URL untuk Claude Code dan Anthropic SDK TANPA `/v1`. Link `/panduan/*` lama dialihkan lewat `public/.htaccess`.

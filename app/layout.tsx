@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Navbar from "@/components/layout/Navbar";
 import { SITE_URL } from "@/lib/config";
+import { openGraph } from "@/lib/metadata";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
   title: { default: title, template: "%s — Jagoanpod" },
   description,
   verification: { google: "gkBnXvPcJs8yAysS5QjJiBDvaW7pEsdJ7Y6fLZui3MM" }, // Google Search Console
-  openGraph: { title, description, siteName: "Jagoanpod", locale: "id_ID", type: "website" },
+  openGraph: openGraph(title, description),
+  twitter: { card: "summary_large_image" },
 };
 
 // Default gelap (class `dark` di <html>). Dilepas sebelum paint kalau user memilih terang lewat toggle.

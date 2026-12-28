@@ -4,6 +4,7 @@ import Logo from "@/components/Logo";
 import ModelCount from "@/components/ModelCount";
 import { Button } from "@/components/ui/button";
 import { packages } from "@/data/packages";
+import { templates } from "@/data/templates";
 import { DASHBOARD_URL, LOGIN_URL, REGISTER_URL } from "@/lib/config";
 import MenuDetails from "./MenuDetails";
 import ModelSearch from "./ModelSearch";
@@ -11,11 +12,11 @@ import ThemeToggle from "./ThemeToggle";
 
 type Item = { href: string; title: string; body: string; tag?: React.ReactNode; strong?: boolean };
 
-// `more` tampil di bawah garis pemisah.
+// `more` tampil di bawah garis pemisah. Paket dan Template baru muncul kalau datanya sudah ada.
 const modelMenu: { items: Item[]; more: Item[] } = {
   items: [
     { href: "/model/", title: "Semua model", body: "Bandingkan kemampuan, context, dan harga semua model.", tag: <ModelCount /> },
-    { href: "/paket/", title: "Paket", body: "Jatah token sekali bayar buat model pilihan.", tag: packages.length ? `${packages.length} paket` : undefined, strong: true },
+    ...(packages.length ? [{ href: "/paket/", title: "Paket", body: "Jatah token sekali bayar buat model pilihan.", tag: `${packages.length} paket`, strong: true }] : []),
   ],
   more: [
     { href: "/harga/#anthropic", title: "Claude", body: "Model dari Anthropic.", tag: <ModelCount provider="Anthropic" /> },
@@ -30,7 +31,7 @@ const toolMenu: typeof modelMenu = {
     { href: "/docs/#cursor", title: "Cursor", body: "Pasang base URL dan API key di editor Cursor.", tag: "Editor" },
     { href: "/docs/#claude-code", title: "Claude Code", body: "Jalankan Claude Code pakai saldo Jagoanpod.", tag: "Terminal" },
     { href: "/docs/#quickstart", title: "OpenAI SDK", body: "Panggil model dari kode Python atau JavaScript.", tag: "SDK" },
-    { href: "/integrasi/template/", title: "Template project", body: "Project siap pakai, tinggal isi API key.", tag: "Segera" },
+    ...(templates.length ? [{ href: "/integrasi/template/", title: "Template project", body: "Project siap pakai, tinggal isi API key.", tag: `${templates.length} template` }] : []),
   ],
   more: [{ href: "/#integrasi", title: "Semua alat", body: "Contoh setting buat Cline, Continue, n8n, dan lainnya." }],
 };

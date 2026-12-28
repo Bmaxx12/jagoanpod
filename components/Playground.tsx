@@ -77,7 +77,7 @@ export default function Playground() {
               type="button"
               aria-pressed={m.id === model.id}
               onClick={() => setModelId(m.id)}
-              className={`rounded-lg border px-3 py-2 font-mono text-xs ${m.id === model.id ? "border-primary bg-primary/10 font-bold text-primary" : "hover:border-brand"}`}
+              className={`rounded-lg border px-3 py-2 font-mono text-xs ${m.id === model.id ? "border-primary bg-primary/5 font-bold text-primary" : "hover:border-brand"}`}
             >
               {m.id}
             </button>

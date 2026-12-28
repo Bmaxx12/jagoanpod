@@ -29,6 +29,8 @@ File di `public/brand/` (PNG transparan):
 | `jagoanpod-app-icon-blue.png` | Ikon aplikasi kotak biru (og image, avatar) |
 | `jagoanpod-app-icon-dark.png` | Ikon aplikasi kotak navy |
 
+File berakhiran `-sm.png` adalah versi kecil dari file yang sama, dipakai di website supaya ringan. `app/icon.png` juga versi 192px dari `app-icons/icon.png`. Kalau logo diganti, buat ulang versi kecilnya.
+
 Favicon & app icon ada di `app-icons/` → salin ke `app/` (`favicon.ico`, `icon.png`, `apple-icon.png`).
 
 Aturan:

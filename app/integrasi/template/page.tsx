@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { templates } from "@/data/templates";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Template project",
   description: "Template project siap pakai untuk Jagoanpod: ambil kodenya, isi API key, langsung jalan.",
-};
+  path: "/integrasi/template/",
+  noindex: templates.length === 0,
+});
 
 export default function TemplatePage() {
   return (
@@ -17,7 +19,7 @@ export default function TemplatePage() {
 
       {templates.length === 0 ? (
         <div className="panel mt-10 flex flex-col items-center py-14 text-center">
-          <Image src="/brand/jagoanpod-app-icon-blue.png" width={512} height={512} alt="" className="size-20" />
+          <Image src="/brand/jagoanpod-app-icon-blue-sm.png" width={192} height={192} alt="" className="size-20" />
           <h2 className="mt-6 text-2xl">Template segera hadir</h2>
           <p className="mt-2 max-w-md text-muted-foreground">Kami lagi menyiapkan project yang bisa langsung kamu pakai.</p>
           <Button asChild className="mt-6 h-12 px-6 font-bold"><Link href="/#integrasi">Lihat integrasi lain</Link></Button>

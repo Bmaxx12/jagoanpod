@@ -5,7 +5,7 @@ import { models as snapshot, type Model } from "@/data/models";
 import { IDR_PER_USD, MODELS_URL } from "@/lib/config";
 
 type State = { models: Model[]; checkedAt: Date | null }; // checkedAt null = masih pakai snapshot
-type ApiPrice = { prompt: string; completion?: string | null }; // USD per token
+type ApiPrice = { prompt: string; completion?: string | null; input_cache_read?: string | null; input_cache_write?: string | null }; // USD per token
 type ApiModel = {
   id: string;
   name?: string;
@@ -18,7 +18,9 @@ type ApiModel = {
   pricing_long_context?: (ApiPrice & { threshold_tokens: number }) | null;
 };
 
-const providerNames: Record<string, string> = { anthropic: "Anthropic", openai: "OpenAI", gemini: "Google", google: "Google", deepseek: "DeepSeek" };
+const providerNames: Record<string, string> = { anthropic: "Anthropic", openai: "OpenAI", gemini: "Google", google: "Google", deepseek: "DeepSeek", byteplus: "ByteDance" };
+// Model DeepSeek juga bisa disediakan pihak lain (mis. Netra), jadi pemiliknya dikenali dari nama modelnya.
+const providerOf = (m: ApiModel) => (m.id.startsWith("deepseek") ? "DeepSeek" : providerNames[m.owned_by] ?? m.owned_by);
 const REFRESH_MS = 60_000;
 
 const initial: State = { models: snapshot, checkedAt: null };
@@ -32,13 +34,15 @@ function toModel(m: ApiModel): Model {
   const price = (p: ApiPrice) => ({
     inputIdrPer1M: toIdrPer1M(p.prompt),
     outputIdrPer1M: m.mode === "embedding" || p.completion == null ? null : toIdrPer1M(p.completion),
+    cacheReadIdrPer1M: m.mode === "embedding" || p.input_cache_read == null ? null : toIdrPer1M(p.input_cache_read),
+    cacheWriteIdrPer1M: m.mode === "embedding" || p.input_cache_write == null ? null : toIdrPer1M(p.input_cache_write),
   });
   const long = m.pricing_long_context;
   const known = snapshot.find((s) => s.id === m.id);
   return {
     id: m.id,
     name: known?.name ?? (m.name || m.id),
-    provider: providerNames[m.owned_by] ?? m.owned_by,
+    provider: providerOf(m),
     contextK: Math.floor(m.context_length / 1000),
     ...price(m.pricing),
     long: long ? { aboveK: long.threshold_tokens / 1000, ...price(long) } : undefined,
@@ -57,7 +61,7 @@ async function refresh() {
     if (!res.ok) return;
     const live = ((await res.json()).data as ApiModel[]).map(toModel);
     // Data aneh lebih baik diabaikan daripada menampilkan harga salah.
-    const valid = live.length > 0 && live.every((m) => m.id && m.provider && [m.contextK, m.inputIdrPer1M, m.outputIdrPer1M ?? 0, m.long?.aboveK ?? 0, m.long?.inputIdrPer1M ?? 0, m.long?.outputIdrPer1M ?? 0].every(Number.isFinite));
+    const valid = live.length > 0 && live.every((m) => m.id && m.provider && [m.contextK, m.inputIdrPer1M, m.outputIdrPer1M ?? 0, m.cacheReadIdrPer1M ?? 0, m.cacheWriteIdrPer1M ?? 0, m.long?.aboveK ?? 0, m.long?.inputIdrPer1M ?? 0, m.long?.outputIdrPer1M ?? 0, m.long?.cacheReadIdrPer1M ?? 0, m.long?.cacheWriteIdrPer1M ?? 0].every(Number.isFinite));
     if (!valid) return;
     // Urutan mengikuti snapshot, model baru di belakang.
     const order = (m: Model) => { const i = snapshot.findIndex((s) => s.id === m.id); return i < 0 ? snapshot.length : i; };
